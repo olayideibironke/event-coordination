@@ -1,0 +1,66 @@
+{
+  "schema_version": "event-coordination-stage-snapshot/2",
+  "snapshot_id": "run-20261125T195431Z-03",
+  "run_id": "run-20261125T195431Z",
+  "stage": "constraint-model",
+  "sequence": 3,
+  "created_at": "2026-11-25T19:54:31.284516Z",
+  "status": "partial",
+  "predecessor": {
+    "snapshot_id": "run-20261125T195431Z-02",
+    "path": "deliverables/snapshots/02-source-capture.json",
+    "sha256": "sha256:08e05e64306ff2dee7b11a81388ef974870208af3014360a447d3b4a38a1db16"
+  },
+  "consumed_record_ids": [
+    "run-20261125T195431Z-02"
+  ],
+  "produced_record_ids": [
+    "stage-3-state"
+  ],
+  "state": {
+    "hard_constraints": [
+      {
+        "id": "hc-budget",
+        "summary": "Budget ceiling is TWD 520,000",
+        "evidence_ids": [
+          "interview-export"
+        ],
+        "owner": null,
+        "rationale": null
+      },
+      {
+        "id": "hc-access",
+        "summary": "Venue access is 07:30\u201318:30",
+        "evidence_ids": [
+          "interview-export"
+        ],
+        "owner": null,
+        "rationale": null
+      },
+      {
+        "id": "hc-programme",
+        "summary": "Programme window is 09:30\u201317:00",
+        "evidence_ids": [
+          "interview-export"
+        ],
+        "owner": null,
+        "rationale": null
+      },
+      {
+        "id": "hc-demos",
+        "summary": "Twelve demos require ten minutes plus three-minute changeovers",
+        "evidence_ids": [
+          "interview-export"
+        ],
+        "owner": null,
+        "rationale": null
+      }
+    ],
+    "preferences": [],
+    "assumptions": [],
+    "unknowns": [],
+    "conflicts": []
+  },
+  "unresolved": [],
+  "decisions": []
+}

@@ -1,0 +1,237 @@
+{
+  "schema_version": "event-coordination-stage-snapshot/2",
+  "snapshot_id": "run-20261125T200643348045Z-08",
+  "run_id": "run-20261125T200643348045Z",
+  "stage": "draft-propagation",
+  "sequence": 8,
+  "created_at": "2026-11-25T20:06:43.377631Z",
+  "status": "blocked",
+  "predecessor": {
+    "snapshot_id": "run-20261125T200643348045Z-07",
+    "path": "deliverables/snapshots/07-decision-and-approval.json",
+    "sha256": "sha256:8f88d740edfe226cb948a6b8b0cb17cfc85d02cbdc5aaa799a1380c2f4b160c0"
+  },
+  "consumed_record_ids": [
+    "run-20261125T200643348045Z-07"
+  ],
+  "produced_record_ids": [
+    "stage-8-state"
+  ],
+  "state": {
+    "artifact_drafts": [],
+    "affected_dependencies": [],
+    "unresolved_items": [
+      {
+        "id": "src-event-brief",
+        "summary": "Event brief source definition is missing",
+        "evidence_ids": [],
+        "owner": "Event owner",
+        "rationale": "No URL or authorized locator was disclosed",
+        "retrieval_status": "unavailable",
+        "retrieved_at": null,
+        "content_type": "",
+        "content_hash": null,
+        "local_reference": null,
+        "observations": []
+      },
+      {
+        "id": "src-attendee-signals",
+        "summary": "Attendee and registration records source definition is missing",
+        "evidence_ids": [],
+        "owner": "Programme leads",
+        "rationale": "No URL or authorized locator was disclosed",
+        "retrieval_status": "unavailable",
+        "retrieved_at": null,
+        "content_type": "",
+        "content_hash": null,
+        "local_reference": null,
+        "observations": []
+      },
+      {
+        "id": "src-vendor-record",
+        "summary": "Vendor quotes source definition is missing",
+        "evidence_ids": [],
+        "owner": "Category owners",
+        "rationale": "No URL or authorized locator was disclosed",
+        "retrieval_status": "unavailable",
+        "retrieved_at": null,
+        "content_type": "",
+        "content_hash": null,
+        "local_reference": null,
+        "observations": []
+      },
+      {
+        "id": "src-budget",
+        "summary": "Budget allocations source definition is missing",
+        "evidence_ids": [],
+        "owner": "Finance",
+        "rationale": "No URL or authorized locator was disclosed",
+        "retrieval_status": "unavailable",
+        "retrieved_at": null,
+        "content_type": "",
+        "content_hash": null,
+        "local_reference": null,
+        "observations": []
+      },
+      {
+        "id": "src-calendar",
+        "summary": "Programme and calendar source definition is missing",
+        "evidence_ids": [],
+        "owner": "Programme leads",
+        "rationale": "No URL or authorized locator was disclosed",
+        "retrieval_status": "unavailable",
+        "retrieved_at": null,
+        "content_type": "",
+        "content_hash": null,
+        "local_reference": null,
+        "observations": []
+      },
+      {
+        "id": "src-venue-page",
+        "summary": "Venue coordination source definition is missing",
+        "evidence_ids": [],
+        "owner": "Operations",
+        "rationale": "No URL or authorized locator was disclosed",
+        "retrieval_status": "unavailable",
+        "retrieved_at": null,
+        "content_type": "",
+        "content_hash": null,
+        "local_reference": null,
+        "observations": []
+      },
+      {
+        "id": "src-floor-plan-or-image",
+        "summary": "Official venue floor plan or image source definition is missing",
+        "evidence_ids": [],
+        "owner": "Operations",
+        "rationale": "No URL or authorized locator was disclosed",
+        "retrieval_status": "unavailable",
+        "retrieved_at": null,
+        "content_type": "",
+        "content_hash": null,
+        "local_reference": null,
+        "observations": []
+      },
+      {
+        "id": "src-other",
+        "summary": "Accessibility and AV evidence source definition is missing",
+        "evidence_ids": [],
+        "owner": "Operations",
+        "rationale": "No URL or authorized locator was disclosed",
+        "retrieval_status": "unavailable",
+        "retrieved_at": null,
+        "content_type": "",
+        "content_hash": null,
+        "local_reference": null,
+        "observations": []
+      }
+    ]
+  },
+  "unresolved": [
+    {
+      "id": "src-event-brief",
+      "summary": "Event brief source definition is missing",
+      "evidence_ids": [],
+      "owner": "Event owner",
+      "rationale": "No URL or authorized locator was disclosed",
+      "retrieval_status": "unavailable",
+      "retrieved_at": null,
+      "content_type": "",
+      "content_hash": null,
+      "local_reference": null,
+      "observations": []
+    },
+    {
+      "id": "src-attendee-signals",
+      "summary": "Attendee and registration records source definition is missing",
+      "evidence_ids": [],
+      "owner": "Programme leads",
+      "rationale": "No URL or authorized locator was disclosed",
+      "retrieval_status": "unavailable",
+      "retrieved_at": null,
+      "content_type": "",
+      "content_hash": null,
+      "local_reference": null,
+      "observations": []
+    },
+    {
+      "id": "src-vendor-record",
+      "summary": "Vendor quotes source definition is missing",
+      "evidence_ids": [],
+      "owner": "Category owners",
+      "rationale": "No URL or authorized locator was disclosed",
+      "retrieval_status": "unavailable",
+      "retrieved_at": null,
+      "content_type": "",
+      "content_hash": null,
+      "local_reference": null,
+      "observations": []
+    },
+    {
+      "id": "src-budget",
+      "summary": "Budget allocations source definition is missing",
+      "evidence_ids": [],
+      "owner": "Finance",
+      "rationale": "No URL or authorized locator was disclosed",
+      "retrieval_status": "unavailable",
+      "retrieved_at": null,
+      "content_type": "",
+      "content_hash": null,
+      "local_reference": null,
+      "observations": []
+    },
+    {
+      "id": "src-calendar",
+      "summary": "Programme and calendar source definition is missing",
+      "evidence_ids": [],
+      "owner": "Programme leads",
+      "rationale": "No URL or authorized locator was disclosed",
+      "retrieval_status": "unavailable",
+      "retrieved_at": null,
+      "content_type": "",
+      "content_hash": null,
+      "local_reference": null,
+      "observations": []
+    },
+    {
+      "id": "src-venue-page",
+      "summary": "Venue coordination source definition is missing",
+      "evidence_ids": [],
+      "owner": "Operations",
+      "rationale": "No URL or authorized locator was disclosed",
+      "retrieval_status": "unavailable",
+      "retrieved_at": null,
+      "content_type": "",
+      "content_hash": null,
+      "local_reference": null,
+      "observations": []
+    },
+    {
+      "id": "src-floor-plan-or-image",
+      "summary": "Official venue floor plan or image source definition is missing",
+      "evidence_ids": [],
+      "owner": "Operations",
+      "rationale": "No URL or authorized locator was disclosed",
+      "retrieval_status": "unavailable",
+      "retrieved_at": null,
+      "content_type": "",
+      "content_hash": null,
+      "local_reference": null,
+      "observations": []
+    },
+    {
+      "id": "src-other",
+      "summary": "Accessibility and AV evidence source definition is missing",
+      "evidence_ids": [],
+      "owner": "Operations",
+      "rationale": "No URL or authorized locator was disclosed",
+      "retrieval_status": "unavailable",
+      "retrieved_at": null,
+      "content_type": "",
+      "content_hash": null,
+      "local_reference": null,
+      "observations": []
+    }
+  ],
+  "decisions": []
+}

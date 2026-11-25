@@ -1,0 +1,427 @@
+{
+  "schema_version": "event-coordination-stage-snapshot/2",
+  "snapshot_id": "run-20261125T201509621660Z-02",
+  "run_id": "run-20261125T201509621660Z",
+  "stage": "source-capture",
+  "sequence": 2,
+  "created_at": "2026-11-25T20:15:09.649517Z",
+  "status": "blocked",
+  "predecessor": {
+    "snapshot_id": "run-20261125T201509621660Z-01",
+    "path": "deliverables/snapshots/01-scope-and-approval-gates.json",
+    "sha256": "sha256:5a229cc1bfb29dc6131bb11abf7026c919e5c4eb8e0bc9c063498e654dc8fe89"
+  },
+  "consumed_record_ids": [
+    "run-20261125T201509621660Z-01"
+  ],
+  "produced_record_ids": [
+    "stage-2-state"
+  ],
+  "state": {
+    "sources": [
+      {
+        "id": "src-event-brief",
+        "summary": "Event brief source definition is missing",
+        "evidence_ids": [],
+        "owner": "Event owner",
+        "rationale": null,
+        "source_role": "event-brief",
+        "locator": "missing-source-definition",
+        "retrieved_at": "2026-11-25T20:15:09.648506Z",
+        "retrieval_status": "unavailable",
+        "content_type": "",
+        "version_metadata": null,
+        "content_hash": null,
+        "local_reference": null,
+        "observations": [
+          {
+            "id": "src-event-brief-error",
+            "summary": "unknown url type: 'missing-source-definition'",
+            "locator": {
+              "kind": "other",
+              "value": "retrieval"
+            }
+          }
+        ]
+      },
+      {
+        "id": "src-attendee-signals",
+        "summary": "Attendee and registration records source definition is missing",
+        "evidence_ids": [],
+        "owner": "Programme leads",
+        "rationale": null,
+        "source_role": "attendee-signals",
+        "locator": "missing-source-definition",
+        "retrieved_at": "2026-11-25T20:15:09.648506Z",
+        "retrieval_status": "unavailable",
+        "content_type": "",
+        "version_metadata": null,
+        "content_hash": null,
+        "local_reference": null,
+        "observations": [
+          {
+            "id": "src-attendee-signals-error",
+            "summary": "unknown url type: 'missing-source-definition'",
+            "locator": {
+              "kind": "other",
+              "value": "retrieval"
+            }
+          }
+        ]
+      },
+      {
+        "id": "src-vendor-record",
+        "summary": "Vendor quotes source definition is missing",
+        "evidence_ids": [],
+        "owner": "Category owners",
+        "rationale": null,
+        "source_role": "vendor-record",
+        "locator": "missing-source-definition",
+        "retrieved_at": "2026-11-25T20:15:09.648506Z",
+        "retrieval_status": "unavailable",
+        "content_type": "",
+        "version_metadata": null,
+        "content_hash": null,
+        "local_reference": null,
+        "observations": [
+          {
+            "id": "src-vendor-record-error",
+            "summary": "unknown url type: 'missing-source-definition'",
+            "locator": {
+              "kind": "other",
+              "value": "retrieval"
+            }
+          }
+        ]
+      },
+      {
+        "id": "src-budget",
+        "summary": "Budget allocations source definition is missing",
+        "evidence_ids": [],
+        "owner": "Finance",
+        "rationale": null,
+        "source_role": "budget",
+        "locator": "missing-source-definition",
+        "retrieved_at": "2026-11-25T20:15:09.648506Z",
+        "retrieval_status": "unavailable",
+        "content_type": "",
+        "version_metadata": null,
+        "content_hash": null,
+        "local_reference": null,
+        "observations": [
+          {
+            "id": "src-budget-error",
+            "summary": "unknown url type: 'missing-source-definition'",
+            "locator": {
+              "kind": "other",
+              "value": "retrieval"
+            }
+          }
+        ]
+      },
+      {
+        "id": "src-calendar",
+        "summary": "Programme and calendar source definition is missing",
+        "evidence_ids": [],
+        "owner": "Programme leads",
+        "rationale": null,
+        "source_role": "calendar",
+        "locator": "missing-source-definition",
+        "retrieved_at": "2026-11-25T20:15:09.648506Z",
+        "retrieval_status": "unavailable",
+        "content_type": "",
+        "version_metadata": null,
+        "content_hash": null,
+        "local_reference": null,
+        "observations": [
+          {
+            "id": "src-calendar-error",
+            "summary": "unknown url type: 'missing-source-definition'",
+            "locator": {
+              "kind": "other",
+              "value": "retrieval"
+            }
+          }
+        ]
+      },
+      {
+        "id": "src-venue-page",
+        "summary": "Venue coordination source definition is missing",
+        "evidence_ids": [],
+        "owner": "Operations",
+        "rationale": null,
+        "source_role": "venue-page",
+        "locator": "missing-source-definition",
+        "retrieved_at": "2026-11-25T20:15:09.648506Z",
+        "retrieval_status": "unavailable",
+        "content_type": "",
+        "version_metadata": null,
+        "content_hash": null,
+        "local_reference": null,
+        "observations": [
+          {
+            "id": "src-venue-page-error",
+            "summary": "unknown url type: 'missing-source-definition'",
+            "locator": {
+              "kind": "other",
+              "value": "retrieval"
+            }
+          }
+        ]
+      },
+      {
+        "id": "src-floor-plan-or-image",
+        "summary": "Official venue floor plan or image source definition is missing",
+        "evidence_ids": [],
+        "owner": "Operations",
+        "rationale": null,
+        "source_role": "floor-plan-or-image",
+        "locator": "missing-source-definition",
+        "retrieved_at": "2026-11-25T20:15:09.648506Z",
+        "retrieval_status": "unavailable",
+        "content_type": "",
+        "version_metadata": null,
+        "content_hash": null,
+        "local_reference": null,
+        "observations": [
+          {
+            "id": "src-floor-plan-or-image-error",
+            "summary": "unknown url type: 'missing-source-definition'",
+            "locator": {
+              "kind": "other",
+              "value": "retrieval"
+            }
+          }
+        ]
+      },
+      {
+        "id": "src-other",
+        "summary": "Accessibility and AV evidence source definition is missing",
+        "evidence_ids": [],
+        "owner": "Operations",
+        "rationale": null,
+        "source_role": "other",
+        "locator": "missing-source-definition",
+        "retrieved_at": "2026-11-25T20:15:09.648506Z",
+        "retrieval_status": "unavailable",
+        "content_type": "",
+        "version_metadata": null,
+        "content_hash": null,
+        "local_reference": null,
+        "observations": [
+          {
+            "id": "src-other-error",
+            "summary": "unknown url type: 'missing-source-definition'",
+            "locator": {
+              "kind": "other",
+              "value": "retrieval"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "unresolved": [
+    {
+      "id": "src-event-brief",
+      "summary": "Event brief source definition is missing",
+      "evidence_ids": [],
+      "owner": "Event owner",
+      "rationale": null,
+      "source_role": "event-brief",
+      "locator": "missing-source-definition",
+      "retrieved_at": "2026-11-25T20:15:09.648506Z",
+      "retrieval_status": "unavailable",
+      "content_type": "",
+      "version_metadata": null,
+      "content_hash": null,
+      "local_reference": null,
+      "observations": [
+        {
+          "id": "src-event-brief-error",
+          "summary": "unknown url type: 'missing-source-definition'",
+          "locator": {
+            "kind": "other",
+            "value": "retrieval"
+          }
+        }
+      ]
+    },
+    {
+      "id": "src-attendee-signals",
+      "summary": "Attendee and registration records source definition is missing",
+      "evidence_ids": [],
+      "owner": "Programme leads",
+      "rationale": null,
+      "source_role": "attendee-signals",
+      "locator": "missing-source-definition",
+      "retrieved_at": "2026-11-25T20:15:09.648506Z",
+      "retrieval_status": "unavailable",
+      "content_type": "",
+      "version_metadata": null,
+      "content_hash": null,
+      "local_reference": null,
+      "observations": [
+        {
+          "id": "src-attendee-signals-error",
+          "summary": "unknown url type: 'missing-source-definition'",
+          "locator": {
+            "kind": "other",
+            "value": "retrieval"
+          }
+        }
+      ]
+    },
+    {
+      "id": "src-vendor-record",
+      "summary": "Vendor quotes source definition is missing",
+      "evidence_ids": [],
+      "owner": "Category owners",
+      "rationale": null,
+      "source_role": "vendor-record",
+      "locator": "missing-source-definition",
+      "retrieved_at": "2026-11-25T20:15:09.648506Z",
+      "retrieval_status": "unavailable",
+      "content_type": "",
+      "version_metadata": null,
+      "content_hash": null,
+      "local_reference": null,
+      "observations": [
+        {
+          "id": "src-vendor-record-error",
+          "summary": "unknown url type: 'missing-source-definition'",
+          "locator": {
+            "kind": "other",
+            "value": "retrieval"
+          }
+        }
+      ]
+    },
+    {
+      "id": "src-budget",
+      "summary": "Budget allocations source definition is missing",
+      "evidence_ids": [],
+      "owner": "Finance",
+      "rationale": null,
+      "source_role": "budget",
+      "locator": "missing-source-definition",
+      "retrieved_at": "2026-11-25T20:15:09.648506Z",
+      "retrieval_status": "unavailable",
+      "content_type": "",
+      "version_metadata": null,
+      "content_hash": null,
+      "local_reference": null,
+      "observations": [
+        {
+          "id": "src-budget-error",
+          "summary": "unknown url type: 'missing-source-definition'",
+          "locator": {
+            "kind": "other",
+            "value": "retrieval"
+          }
+        }
+      ]
+    },
+    {
+      "id": "src-calendar",
+      "summary": "Programme and calendar source definition is missing",
+      "evidence_ids": [],
+      "owner": "Programme leads",
+      "rationale": null,
+      "source_role": "calendar",
+      "locator": "missing-source-definition",
+      "retrieved_at": "2026-11-25T20:15:09.648506Z",
+      "retrieval_status": "unavailable",
+      "content_type": "",
+      "version_metadata": null,
+      "content_hash": null,
+      "local_reference": null,
+      "observations": [
+        {
+          "id": "src-calendar-error",
+          "summary": "unknown url type: 'missing-source-definition'",
+          "locator": {
+            "kind": "other",
+            "value": "retrieval"
+          }
+        }
+      ]
+    },
+    {
+      "id": "src-venue-page",
+      "summary": "Venue coordination source definition is missing",
+      "evidence_ids": [],
+      "owner": "Operations",
+      "rationale": null,
+      "source_role": "venue-page",
+      "locator": "missing-source-definition",
+      "retrieved_at": "2026-11-25T20:15:09.648506Z",
+      "retrieval_status": "unavailable",
+      "content_type": "",
+      "version_metadata": null,
+      "content_hash": null,
+      "local_reference": null,
+      "observations": [
+        {
+          "id": "src-venue-page-error",
+          "summary": "unknown url type: 'missing-source-definition'",
+          "locator": {
+            "kind": "other",
+            "value": "retrieval"
+          }
+        }
+      ]
+    },
+    {
+      "id": "src-floor-plan-or-image",
+      "summary": "Official venue floor plan or image source definition is missing",
+      "evidence_ids": [],
+      "owner": "Operations",
+      "rationale": null,
+      "source_role": "floor-plan-or-image",
+      "locator": "missing-source-definition",
+      "retrieved_at": "2026-11-25T20:15:09.648506Z",
+      "retrieval_status": "unavailable",
+      "content_type": "",
+      "version_metadata": null,
+      "content_hash": null,
+      "local_reference": null,
+      "observations": [
+        {
+          "id": "src-floor-plan-or-image-error",
+          "summary": "unknown url type: 'missing-source-definition'",
+          "locator": {
+            "kind": "other",
+            "value": "retrieval"
+          }
+        }
+      ]
+    },
+    {
+      "id": "src-other",
+      "summary": "Accessibility and AV evidence source definition is missing",
+      "evidence_ids": [],
+      "owner": "Operations",
+      "rationale": null,
+      "source_role": "other",
+      "locator": "missing-source-definition",
+      "retrieved_at": "2026-11-25T20:15:09.648506Z",
+      "retrieval_status": "unavailable",
+      "content_type": "",
+      "version_metadata": null,
+      "content_hash": null,
+      "local_reference": null,
+      "observations": [
+        {
+          "id": "src-other-error",
+          "summary": "unknown url type: 'missing-source-definition'",
+          "locator": {
+            "kind": "other",
+            "value": "retrieval"
+          }
+        }
+      ]
+    }
+  ],
+  "decisions": []
+}

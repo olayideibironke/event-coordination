@@ -1,0 +1,171 @@
+{
+  "schema_version": "event-coordination-stage-snapshot/2",
+  "snapshot_id": "run-20261125T195431Z-02",
+  "run_id": "run-20261125T195431Z",
+  "stage": "source-capture",
+  "sequence": 2,
+  "created_at": "2026-11-25T19:54:31.283515Z",
+  "status": "partial",
+  "predecessor": {
+    "snapshot_id": "run-20261125T195431Z-01",
+    "path": "deliverables/snapshots/01-scope-and-approval-gates.json",
+    "sha256": "sha256:cf4d30ae153782120c38c2422e41a2847219d4d8c9b087f6d0797a7b66ab1861"
+  },
+  "consumed_record_ids": [
+    "run-20261125T195431Z-01"
+  ],
+  "produced_record_ids": [
+    "stage-2-state"
+  ],
+  "state": {
+    "sources": [
+      {
+        "id": "src-event-brief",
+        "summary": "Event brief source definition is missing",
+        "evidence_ids": [
+          "interview-export"
+        ],
+        "owner": "Event owner",
+        "rationale": null
+      },
+      {
+        "id": "src-attendee-signals",
+        "summary": "Attendee and registration source definition is missing",
+        "evidence_ids": [
+          "interview-export"
+        ],
+        "owner": "Programme leads",
+        "rationale": null
+      },
+      {
+        "id": "src-vendor-quotes",
+        "summary": "Vendor quote source definitions are missing",
+        "evidence_ids": [
+          "interview-export"
+        ],
+        "owner": "Category owners",
+        "rationale": null
+      },
+      {
+        "id": "src-budget",
+        "summary": "Budget allocation source definition is missing",
+        "evidence_ids": [
+          "interview-export"
+        ],
+        "owner": "Finance",
+        "rationale": null
+      },
+      {
+        "id": "src-calendar",
+        "summary": "Programme and calendar source definition is missing",
+        "evidence_ids": [
+          "interview-export"
+        ],
+        "owner": "Programme leads",
+        "rationale": null
+      },
+      {
+        "id": "src-venue",
+        "summary": "Venue coordination source definition is missing",
+        "evidence_ids": [
+          "interview-export"
+        ],
+        "owner": "Operations",
+        "rationale": null
+      },
+      {
+        "id": "src-floor-plan",
+        "summary": "Official venue floor-plan or image source definition is missing",
+        "evidence_ids": [
+          "interview-export"
+        ],
+        "owner": "Operations",
+        "rationale": null
+      },
+      {
+        "id": "src-accessibility",
+        "summary": "Accessibility and AV evidence source definition is missing",
+        "evidence_ids": [
+          "interview-export"
+        ],
+        "owner": "Operations",
+        "rationale": null
+      }
+    ]
+  },
+  "unresolved": [
+    {
+      "id": "src-event-brief",
+      "summary": "Event brief source definition is missing",
+      "evidence_ids": [
+        "interview-export"
+      ],
+      "owner": "Event owner",
+      "rationale": null
+    },
+    {
+      "id": "src-attendee-signals",
+      "summary": "Attendee and registration source definition is missing",
+      "evidence_ids": [
+        "interview-export"
+      ],
+      "owner": "Programme leads",
+      "rationale": null
+    },
+    {
+      "id": "src-vendor-quotes",
+      "summary": "Vendor quote source definitions are missing",
+      "evidence_ids": [
+        "interview-export"
+      ],
+      "owner": "Category owners",
+      "rationale": null
+    },
+    {
+      "id": "src-budget",
+      "summary": "Budget allocation source definition is missing",
+      "evidence_ids": [
+        "interview-export"
+      ],
+      "owner": "Finance",
+      "rationale": null
+    },
+    {
+      "id": "src-calendar",
+      "summary": "Programme and calendar source definition is missing",
+      "evidence_ids": [
+        "interview-export"
+      ],
+      "owner": "Programme leads",
+      "rationale": null
+    },
+    {
+      "id": "src-venue",
+      "summary": "Venue coordination source definition is missing",
+      "evidence_ids": [
+        "interview-export"
+      ],
+      "owner": "Operations",
+      "rationale": null
+    },
+    {
+      "id": "src-floor-plan",
+      "summary": "Official venue floor-plan or image source definition is missing",
+      "evidence_ids": [
+        "interview-export"
+      ],
+      "owner": "Operations",
+      "rationale": null
+    },
+    {
+      "id": "src-accessibility",
+      "summary": "Accessibility and AV evidence source definition is missing",
+      "evidence_ids": [
+        "interview-export"
+      ],
+      "owner": "Operations",
+      "rationale": null
+    }
+  ],
+  "decisions": []
+}

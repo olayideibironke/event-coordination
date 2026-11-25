@@ -16,6 +16,10 @@ Build a reusable Skill that compares event options and produces consistent plann
 
 Create the Skill, implementation and outputs described in the formal assignment. This starter supplies no business workflow implementation.
 
+## Challenge C reproduction
+
+Use Python 3.12. Install the pinned project dependency in the Challenge C environment with `\.venv\Scripts\python.exe -m pip install -r requirements.txt`. Run `\.venv\Scripts\python.exe event_planning.py` for a source-configured run, or pass `--sources path\to\sources.json` where each entry contains an `id`, `source_role`, and optional authorized `url`. An entry without `url` is recorded as `unavailable` without a retrieval attempt. Validate the nine snapshots with `\.venv\Scripts\python.exe event_planning.py --validate`. Run isolated tests with `\.venv\Scripts\python.exe -m unittest discover -s tests -v`.
+
 ## Before you work
 
 **Interview rule.** You conduct the stakeholder interview yourself, and the questions are yours. Do not connect a coding agent or any other AI to the interview to run, script, or automate it. The interview transcript is assessed together with the code; a project whose interview was run by an agent is not scored.

@@ -1,0 +1,133 @@
+{
+  "schema_version": "event-coordination-stage-snapshot/2",
+  "snapshot_id": "run-20261125T200643348045Z-04",
+  "run_id": "run-20261125T200643348045Z",
+  "stage": "planning-baseline",
+  "sequence": 4,
+  "created_at": "2026-11-25T20:06:43.371597Z",
+  "status": "blocked",
+  "predecessor": {
+    "snapshot_id": "run-20261125T200643348045Z-03",
+    "path": "deliverables/snapshots/03-constraint-model.json",
+    "sha256": "sha256:c5f783fac05051631c87534e8d0fababd3163e3e235b3aa6664e57dfc736d4d4"
+  },
+  "consumed_record_ids": [
+    "run-20261125T200643348045Z-03"
+  ],
+  "produced_record_ids": [
+    "stage-4-state"
+  ],
+  "state": {
+    "headcount_basis": [],
+    "schedule_dependencies": [],
+    "budget_baseline": [],
+    "accessibility_baseline": []
+  },
+  "unresolved": [
+    {
+      "id": "src-event-brief",
+      "summary": "Event brief source definition is missing",
+      "evidence_ids": [],
+      "owner": "Event owner",
+      "rationale": "No URL or authorized locator was disclosed",
+      "retrieval_status": "unavailable",
+      "retrieved_at": null,
+      "content_type": "",
+      "content_hash": null,
+      "local_reference": null,
+      "observations": []
+    },
+    {
+      "id": "src-attendee-signals",
+      "summary": "Attendee and registration records source definition is missing",
+      "evidence_ids": [],
+      "owner": "Programme leads",
+      "rationale": "No URL or authorized locator was disclosed",
+      "retrieval_status": "unavailable",
+      "retrieved_at": null,
+      "content_type": "",
+      "content_hash": null,
+      "local_reference": null,
+      "observations": []
+    },
+    {
+      "id": "src-vendor-record",
+      "summary": "Vendor quotes source definition is missing",
+      "evidence_ids": [],
+      "owner": "Category owners",
+      "rationale": "No URL or authorized locator was disclosed",
+      "retrieval_status": "unavailable",
+      "retrieved_at": null,
+      "content_type": "",
+      "content_hash": null,
+      "local_reference": null,
+      "observations": []
+    },
+    {
+      "id": "src-budget",
+      "summary": "Budget allocations source definition is missing",
+      "evidence_ids": [],
+      "owner": "Finance",
+      "rationale": "No URL or authorized locator was disclosed",
+      "retrieval_status": "unavailable",
+      "retrieved_at": null,
+      "content_type": "",
+      "content_hash": null,
+      "local_reference": null,
+      "observations": []
+    },
+    {
+      "id": "src-calendar",
+      "summary": "Programme and calendar source definition is missing",
+      "evidence_ids": [],
+      "owner": "Programme leads",
+      "rationale": "No URL or authorized locator was disclosed",
+      "retrieval_status": "unavailable",
+      "retrieved_at": null,
+      "content_type": "",
+      "content_hash": null,
+      "local_reference": null,
+      "observations": []
+    },
+    {
+      "id": "src-venue-page",
+      "summary": "Venue coordination source definition is missing",
+      "evidence_ids": [],
+      "owner": "Operations",
+      "rationale": "No URL or authorized locator was disclosed",
+      "retrieval_status": "unavailable",
+      "retrieved_at": null,
+      "content_type": "",
+      "content_hash": null,
+      "local_reference": null,
+      "observations": []
+    },
+    {
+      "id": "src-floor-plan-or-image",
+      "summary": "Official venue floor plan or image source definition is missing",
+      "evidence_ids": [],
+      "owner": "Operations",
+      "rationale": "No URL or authorized locator was disclosed",
+      "retrieval_status": "unavailable",
+      "retrieved_at": null,
+      "content_type": "",
+      "content_hash": null,
+      "local_reference": null,
+      "observations": []
+    },
+    {
+      "id": "src-other",
+      "summary": "Accessibility and AV evidence source definition is missing",
+      "evidence_ids": [],
+      "owner": "Operations",
+      "rationale": "No URL or authorized locator was disclosed",
+      "retrieval_status": "unavailable",
+      "retrieved_at": null,
+      "content_type": "",
+      "content_hash": null,
+      "local_reference": null,
+      "observations": []
+    }
+  ],
+  "decisions": []
+}

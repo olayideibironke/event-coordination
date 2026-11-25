@@ -1,0 +1,195 @@
+{
+  "schema_version": "event-coordination-stage-snapshot/2",
+  "snapshot_id": "run-20261125T201530545877Z-03",
+  "run_id": "run-20261125T201530545877Z",
+  "stage": "constraint-model",
+  "sequence": 3,
+  "created_at": "2026-11-25T20:15:30.571529Z",
+  "status": "blocked",
+  "predecessor": {
+    "snapshot_id": "run-20261125T201530545877Z-02",
+    "path": "deliverables/snapshots/02-source-capture.json",
+    "sha256": "sha256:beded379c909ed1cfa4c1bf9f8285bb56d99dd21c217be89e58f18db32835572"
+  },
+  "consumed_record_ids": [
+    "run-20261125T201530545877Z-02"
+  ],
+  "produced_record_ids": [
+    "stage-3-state"
+  ],
+  "state": {
+    "hard_constraints": [
+      {
+        "id": "hc-budget",
+        "summary": "Budget ceiling TWD 520,000",
+        "evidence_ids": [
+          "interview-export"
+        ],
+        "owner": null,
+        "rationale": null
+      },
+      {
+        "id": "hc-access",
+        "summary": "Access 07:30\u201318:30",
+        "evidence_ids": [
+          "interview-export"
+        ],
+        "owner": null,
+        "rationale": null
+      },
+      {
+        "id": "hc-programme",
+        "summary": "Programme 09:30\u201317:00",
+        "evidence_ids": [
+          "interview-export"
+        ],
+        "owner": null,
+        "rationale": null
+      },
+      {
+        "id": "hc-demos",
+        "summary": "12 demos, 10 minutes plus 3 minute changes",
+        "evidence_ids": [
+          "interview-export"
+        ],
+        "owner": null,
+        "rationale": null
+      }
+    ],
+    "preferences": [],
+    "assumptions": [],
+    "unknowns": [],
+    "conflicts": []
+  },
+  "unresolved": [
+    {
+      "id": "src-event-brief",
+      "summary": "Event brief source definition is missing",
+      "evidence_ids": [],
+      "owner": "Event owner",
+      "rationale": null,
+      "source_role": "event-brief",
+      "locator": "missing-source-definition",
+      "retrieved_at": null,
+      "retrieval_status": "unavailable",
+      "content_type": "unknown",
+      "version_metadata": null,
+      "content_hash": null,
+      "local_reference": null,
+      "observations": []
+    },
+    {
+      "id": "src-attendee-signals",
+      "summary": "Attendee and registration records source definition is missing",
+      "evidence_ids": [],
+      "owner": "Programme leads",
+      "rationale": null,
+      "source_role": "attendee-signals",
+      "locator": "missing-source-definition",
+      "retrieved_at": null,
+      "retrieval_status": "unavailable",
+      "content_type": "unknown",
+      "version_metadata": null,
+      "content_hash": null,
+      "local_reference": null,
+      "observations": []
+    },
+    {
+      "id": "src-vendor-record",
+      "summary": "Vendor quotes source definition is missing",
+      "evidence_ids": [],
+      "owner": "Category owners",
+      "rationale": null,
+      "source_role": "vendor-record",
+      "locator": "missing-source-definition",
+      "retrieved_at": null,
+      "retrieval_status": "unavailable",
+      "content_type": "unknown",
+      "version_metadata": null,
+      "content_hash": null,
+      "local_reference": null,
+      "observations": []
+    },
+    {
+      "id": "src-budget",
+      "summary": "Budget allocations source definition is missing",
+      "evidence_ids": [],
+      "owner": "Finance",
+      "rationale": null,
+      "source_role": "budget",
+      "locator": "missing-source-definition",
+      "retrieved_at": null,
+      "retrieval_status": "unavailable",
+      "content_type": "unknown",
+      "version_metadata": null,
+      "content_hash": null,
+      "local_reference": null,
+      "observations": []
+    },
+    {
+      "id": "src-calendar",
+      "summary": "Programme and calendar source definition is missing",
+      "evidence_ids": [],
+      "owner": "Programme leads",
+      "rationale": null,
+      "source_role": "calendar",
+      "locator": "missing-source-definition",
+      "retrieved_at": null,
+      "retrieval_status": "unavailable",
+      "content_type": "unknown",
+      "version_metadata": null,
+      "content_hash": null,
+      "local_reference": null,
+      "observations": []
+    },
+    {
+      "id": "src-venue-page",
+      "summary": "Venue coordination source definition is missing",
+      "evidence_ids": [],
+      "owner": "Operations",
+      "rationale": null,
+      "source_role": "venue-page",
+      "locator": "missing-source-definition",
+      "retrieved_at": null,
+      "retrieval_status": "unavailable",
+      "content_type": "unknown",
+      "version_metadata": null,
+      "content_hash": null,
+      "local_reference": null,
+      "observations": []
+    },
+    {
+      "id": "src-floor-plan-or-image",
+      "summary": "Official venue floor plan or image source definition is missing",
+      "evidence_ids": [],
+      "owner": "Operations",
+      "rationale": null,
+      "source_role": "floor-plan-or-image",
+      "locator": "missing-source-definition",
+      "retrieved_at": null,
+      "retrieval_status": "unavailable",
+      "content_type": "unknown",
+      "version_metadata": null,
+      "content_hash": null,
+      "local_reference": null,
+      "observations": []
+    },
+    {
+      "id": "src-other",
+      "summary": "Accessibility and AV evidence source definition is missing",
+      "evidence_ids": [],
+      "owner": "Operations",
+      "rationale": null,
+      "source_role": "other",
+      "locator": "missing-source-definition",
+      "retrieved_at": null,
+      "retrieval_status": "unavailable",
+      "content_type": "unknown",
+      "version_metadata": null,
+      "content_hash": null,
+      "local_reference": null,
+      "observations": []
+    }
+  ],
+  "decisions": []
+}
