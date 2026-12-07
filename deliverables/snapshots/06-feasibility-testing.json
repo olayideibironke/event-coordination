@@ -1,18 +1,18 @@
 {
   "schema_version": "event-coordination-stage-snapshot/2",
-  "snapshot_id": "run-20261125T201629759861Z-06",
-  "run_id": "run-20261125T201629759861Z",
+  "snapshot_id": "run-20261207T235349272599Z-06",
+  "run_id": "run-20261207T235349272599Z",
   "stage": "feasibility-testing",
   "sequence": 6,
-  "created_at": "2026-11-25T20:16:29.789952Z",
+  "created_at": "2026-12-07T23:53:49.275301Z",
   "status": "blocked",
   "predecessor": {
-    "snapshot_id": "run-20261125T201629759861Z-05",
+    "snapshot_id": "run-20261207T235349272599Z-05",
     "path": "deliverables/snapshots/05-option-generation.json",
-    "sha256": "sha256:d24fdca4a8e0c464a71f8e17acac082fab496c25cb38feab412b003d6f8f8007"
+    "sha256": "sha256:baec0e0011b41361b8684b4bbdc6d7cb23c0e5a456fc867d7b7b6ea038acc35c"
   },
   "consumed_record_ids": [
-    "run-20261125T201629759861Z-05"
+    "run-20261207T235349272599Z-05"
   ],
   "produced_record_ids": [
     "stage-6-state"
@@ -21,132 +21,76 @@
     "option_results": [],
     "unresolved_conditions": [
       {
-        "id": "src-event-brief",
-        "summary": "Event brief source definition is missing",
-        "evidence_ids": [],
+        "id": "action-src-event-brief",
+        "summary": "Obtain/verify event-brief from its authorized owner",
+        "evidence_ids": [
+          "src-event-brief"
+        ],
         "owner": "Event owner",
-        "rationale": null,
-        "source_role": "event-brief",
-        "locator": "missing-source-definition",
-        "retrieved_at": "2026-11-25T20:16:29.780899Z",
-        "retrieval_status": "unavailable",
-        "content_type": "unknown",
-        "version_metadata": null,
-        "content_hash": null,
-        "local_reference": null,
-        "observations": []
+        "rationale": "Source cannot support a recommendation until authoritative evidence is available"
       },
       {
-        "id": "src-attendee-signals",
-        "summary": "Attendee and registration records source definition is missing",
-        "evidence_ids": [],
+        "id": "action-src-attendee-signals",
+        "summary": "Obtain/verify attendee-signals from its authorized owner",
+        "evidence_ids": [
+          "src-attendee-signals"
+        ],
         "owner": "Programme leads",
-        "rationale": null,
-        "source_role": "attendee-signals",
-        "locator": "missing-source-definition",
-        "retrieved_at": "2026-11-25T20:16:29.780899Z",
-        "retrieval_status": "unavailable",
-        "content_type": "unknown",
-        "version_metadata": null,
-        "content_hash": null,
-        "local_reference": null,
-        "observations": []
+        "rationale": "Source cannot support a recommendation until authoritative evidence is available"
       },
       {
-        "id": "src-vendor-record",
-        "summary": "Vendor quotes source definition is missing",
-        "evidence_ids": [],
+        "id": "action-src-vendor-record",
+        "summary": "Obtain/verify vendor-record from its authorized owner",
+        "evidence_ids": [
+          "src-vendor-record"
+        ],
         "owner": "Category owners",
-        "rationale": null,
-        "source_role": "vendor-record",
-        "locator": "missing-source-definition",
-        "retrieved_at": "2026-11-25T20:16:29.780899Z",
-        "retrieval_status": "unavailable",
-        "content_type": "unknown",
-        "version_metadata": null,
-        "content_hash": null,
-        "local_reference": null,
-        "observations": []
+        "rationale": "Source cannot support a recommendation until authoritative evidence is available"
       },
       {
-        "id": "src-budget",
-        "summary": "Budget allocations source definition is missing",
-        "evidence_ids": [],
+        "id": "action-src-budget",
+        "summary": "Obtain/verify budget from its authorized owner",
+        "evidence_ids": [
+          "src-budget"
+        ],
         "owner": "Finance",
-        "rationale": null,
-        "source_role": "budget",
-        "locator": "missing-source-definition",
-        "retrieved_at": "2026-11-25T20:16:29.780899Z",
-        "retrieval_status": "unavailable",
-        "content_type": "unknown",
-        "version_metadata": null,
-        "content_hash": null,
-        "local_reference": null,
-        "observations": []
+        "rationale": "Source cannot support a recommendation until authoritative evidence is available"
       },
       {
-        "id": "src-calendar",
-        "summary": "Programme and calendar source definition is missing",
-        "evidence_ids": [],
+        "id": "action-src-calendar",
+        "summary": "Obtain/verify calendar from its authorized owner",
+        "evidence_ids": [
+          "src-calendar"
+        ],
         "owner": "Programme leads",
-        "rationale": null,
-        "source_role": "calendar",
-        "locator": "missing-source-definition",
-        "retrieved_at": "2026-11-25T20:16:29.780899Z",
-        "retrieval_status": "unavailable",
-        "content_type": "unknown",
-        "version_metadata": null,
-        "content_hash": null,
-        "local_reference": null,
-        "observations": []
+        "rationale": "Source cannot support a recommendation until authoritative evidence is available"
       },
       {
-        "id": "src-venue-page",
-        "summary": "Venue coordination source definition is missing",
-        "evidence_ids": [],
+        "id": "action-src-venue-page",
+        "summary": "Obtain/verify venue-page from its authorized owner",
+        "evidence_ids": [
+          "src-venue-page"
+        ],
         "owner": "Operations",
-        "rationale": null,
-        "source_role": "venue-page",
-        "locator": "missing-source-definition",
-        "retrieved_at": "2026-11-25T20:16:29.780899Z",
-        "retrieval_status": "unavailable",
-        "content_type": "unknown",
-        "version_metadata": null,
-        "content_hash": null,
-        "local_reference": null,
-        "observations": []
+        "rationale": "Source cannot support a recommendation until authoritative evidence is available"
       },
       {
-        "id": "src-floor-plan-or-image",
-        "summary": "Official venue floor plan or image source definition is missing",
-        "evidence_ids": [],
+        "id": "action-src-floor-plan-or-image",
+        "summary": "Obtain/verify floor-plan-or-image from its authorized owner",
+        "evidence_ids": [
+          "src-floor-plan-or-image"
+        ],
         "owner": "Operations",
-        "rationale": null,
-        "source_role": "floor-plan-or-image",
-        "locator": "missing-source-definition",
-        "retrieved_at": "2026-11-25T20:16:29.780899Z",
-        "retrieval_status": "unavailable",
-        "content_type": "unknown",
-        "version_metadata": null,
-        "content_hash": null,
-        "local_reference": null,
-        "observations": []
+        "rationale": "Source cannot support a recommendation until authoritative evidence is available"
       },
       {
-        "id": "src-other",
-        "summary": "Accessibility and AV evidence source definition is missing",
-        "evidence_ids": [],
+        "id": "action-src-other",
+        "summary": "Obtain/verify other from its authorized owner",
+        "evidence_ids": [
+          "src-other"
+        ],
         "owner": "Operations",
-        "rationale": null,
-        "source_role": "other",
-        "locator": "missing-source-definition",
-        "retrieved_at": "2026-11-25T20:16:29.780899Z",
-        "retrieval_status": "unavailable",
-        "content_type": "unknown",
-        "version_metadata": null,
-        "content_hash": null,
-        "local_reference": null,
-        "observations": []
+        "rationale": "Source cannot support a recommendation until authoritative evidence is available"
       }
     ]
   },
@@ -158,8 +102,9 @@
       "owner": "Event owner",
       "rationale": null,
       "source_role": "event-brief",
+      "url": null,
       "locator": "missing-source-definition",
-      "retrieved_at": "2026-11-25T20:16:29.780899Z",
+      "retrieved_at": "2026-12-07T23:53:49.273808Z",
       "retrieval_status": "unavailable",
       "content_type": "unknown",
       "version_metadata": null,
@@ -174,8 +119,9 @@
       "owner": "Programme leads",
       "rationale": null,
       "source_role": "attendee-signals",
+      "url": null,
       "locator": "missing-source-definition",
-      "retrieved_at": "2026-11-25T20:16:29.780899Z",
+      "retrieved_at": "2026-12-07T23:53:49.273816Z",
       "retrieval_status": "unavailable",
       "content_type": "unknown",
       "version_metadata": null,
@@ -190,8 +136,9 @@
       "owner": "Category owners",
       "rationale": null,
       "source_role": "vendor-record",
+      "url": null,
       "locator": "missing-source-definition",
-      "retrieved_at": "2026-11-25T20:16:29.780899Z",
+      "retrieved_at": "2026-12-07T23:53:49.273822Z",
       "retrieval_status": "unavailable",
       "content_type": "unknown",
       "version_metadata": null,
@@ -206,8 +153,9 @@
       "owner": "Finance",
       "rationale": null,
       "source_role": "budget",
+      "url": null,
       "locator": "missing-source-definition",
-      "retrieved_at": "2026-11-25T20:16:29.780899Z",
+      "retrieved_at": "2026-12-07T23:53:49.273826Z",
       "retrieval_status": "unavailable",
       "content_type": "unknown",
       "version_metadata": null,
@@ -222,8 +170,9 @@
       "owner": "Programme leads",
       "rationale": null,
       "source_role": "calendar",
+      "url": null,
       "locator": "missing-source-definition",
-      "retrieved_at": "2026-11-25T20:16:29.780899Z",
+      "retrieved_at": "2026-12-07T23:53:49.273830Z",
       "retrieval_status": "unavailable",
       "content_type": "unknown",
       "version_metadata": null,
@@ -238,8 +187,9 @@
       "owner": "Operations",
       "rationale": null,
       "source_role": "venue-page",
+      "url": null,
       "locator": "missing-source-definition",
-      "retrieved_at": "2026-11-25T20:16:29.780899Z",
+      "retrieved_at": "2026-12-07T23:53:49.273834Z",
       "retrieval_status": "unavailable",
       "content_type": "unknown",
       "version_metadata": null,
@@ -254,8 +204,9 @@
       "owner": "Operations",
       "rationale": null,
       "source_role": "floor-plan-or-image",
+      "url": null,
       "locator": "missing-source-definition",
-      "retrieved_at": "2026-11-25T20:16:29.780899Z",
+      "retrieved_at": "2026-12-07T23:53:49.273838Z",
       "retrieval_status": "unavailable",
       "content_type": "unknown",
       "version_metadata": null,
@@ -270,8 +221,9 @@
       "owner": "Operations",
       "rationale": null,
       "source_role": "other",
+      "url": null,
       "locator": "missing-source-definition",
-      "retrieved_at": "2026-11-25T20:16:29.780899Z",
+      "retrieved_at": "2026-12-07T23:53:49.273843Z",
       "retrieval_status": "unavailable",
       "content_type": "unknown",
       "version_metadata": null,

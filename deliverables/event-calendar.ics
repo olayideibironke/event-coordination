@@ -1,5 +1,14 @@
-BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//Quillhaven Academy//Event Coordination//EN
-METHOD:PUBLISH
-END:VCALENDAR
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Quillhaven Academy//Event Coordination//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:quillhaven-demo-day-programme-20261017@quillhaven.example
+DTSTAMP:20261207T235349Z
+DTSTART:20261017T013000Z
+DTEND:20261017T090000Z
+STATUS:TENTATIVE
+SUMMARY:Fellowship Demo Day programme - draft
+DESCRIPTION:Interview-supported tentative programme timing only; no venue booking, attendee invitation or human approval.
+END:VEVENT
+END:VCALENDAR

@@ -1,27 +1,65 @@
 {
   "schema_version": "event-coordination-stage-snapshot/2",
-  "snapshot_id": "run-20261125T201629759861Z-04",
-  "run_id": "run-20261125T201629759861Z",
+  "snapshot_id": "run-20261207T235349272599Z-04",
+  "run_id": "run-20261207T235349272599Z",
   "stage": "planning-baseline",
   "sequence": 4,
-  "created_at": "2026-11-25T20:16:29.785899Z",
+  "created_at": "2026-12-07T23:53:49.274841Z",
   "status": "blocked",
   "predecessor": {
-    "snapshot_id": "run-20261125T201629759861Z-03",
+    "snapshot_id": "run-20261207T235349272599Z-03",
     "path": "deliverables/snapshots/03-constraint-model.json",
-    "sha256": "sha256:32607722edacf0fc2db44e9e574bd426a5db9783e690b9a7ba106a618c0fd963"
+    "sha256": "sha256:33d77c1c2db0bfba9f4676ce418397eb3068fa97b7d3dbb76bd67062cb926d53"
   },
   "consumed_record_ids": [
-    "run-20261125T201629759861Z-03"
+    "run-20261207T235349272599Z-03"
   ],
   "produced_record_ids": [
     "stage-4-state"
   ],
   "state": {
-    "headcount_basis": [],
-    "schedule_dependencies": [],
-    "budget_baseline": [],
-    "accessibility_baseline": []
+    "headcount_basis": [
+      {
+        "id": "count-basis",
+        "summary": "Planning headcount: None; status: unverified",
+        "evidence_ids": [],
+        "owner": null,
+        "rationale": null
+      }
+    ],
+    "schedule_dependencies": [
+      {
+        "id": "schedule-demo-block",
+        "summary": "12 ten-minute demos and twelve three-minute changes require 156 minutes",
+        "evidence_ids": [
+          "interview-export"
+        ],
+        "owner": null,
+        "rationale": null
+      }
+    ],
+    "budget_baseline": [
+      {
+        "id": "budget-cap",
+        "summary": "TWD 520,000 total ceiling; allocations remain pending",
+        "evidence_ids": [
+          "interview-export"
+        ],
+        "owner": null,
+        "rationale": null
+      }
+    ],
+    "accessibility_baseline": [
+      {
+        "id": "walkthrough",
+        "summary": "Check step-free access, wheelchair seating, quiet room, AV and captions",
+        "evidence_ids": [
+          "interview-export"
+        ],
+        "owner": null,
+        "rationale": null
+      }
+    ]
   },
   "unresolved": [
     {
@@ -31,8 +69,9 @@
       "owner": "Event owner",
       "rationale": null,
       "source_role": "event-brief",
+      "url": null,
       "locator": "missing-source-definition",
-      "retrieved_at": "2026-11-25T20:16:29.780899Z",
+      "retrieved_at": "2026-12-07T23:53:49.273808Z",
       "retrieval_status": "unavailable",
       "content_type": "unknown",
       "version_metadata": null,
@@ -47,8 +86,9 @@
       "owner": "Programme leads",
       "rationale": null,
       "source_role": "attendee-signals",
+      "url": null,
       "locator": "missing-source-definition",
-      "retrieved_at": "2026-11-25T20:16:29.780899Z",
+      "retrieved_at": "2026-12-07T23:53:49.273816Z",
       "retrieval_status": "unavailable",
       "content_type": "unknown",
       "version_metadata": null,
@@ -63,8 +103,9 @@
       "owner": "Category owners",
       "rationale": null,
       "source_role": "vendor-record",
+      "url": null,
       "locator": "missing-source-definition",
-      "retrieved_at": "2026-11-25T20:16:29.780899Z",
+      "retrieved_at": "2026-12-07T23:53:49.273822Z",
       "retrieval_status": "unavailable",
       "content_type": "unknown",
       "version_metadata": null,
@@ -79,8 +120,9 @@
       "owner": "Finance",
       "rationale": null,
       "source_role": "budget",
+      "url": null,
       "locator": "missing-source-definition",
-      "retrieved_at": "2026-11-25T20:16:29.780899Z",
+      "retrieved_at": "2026-12-07T23:53:49.273826Z",
       "retrieval_status": "unavailable",
       "content_type": "unknown",
       "version_metadata": null,
@@ -95,8 +137,9 @@
       "owner": "Programme leads",
       "rationale": null,
       "source_role": "calendar",
+      "url": null,
       "locator": "missing-source-definition",
-      "retrieved_at": "2026-11-25T20:16:29.780899Z",
+      "retrieved_at": "2026-12-07T23:53:49.273830Z",
       "retrieval_status": "unavailable",
       "content_type": "unknown",
       "version_metadata": null,
@@ -111,8 +154,9 @@
       "owner": "Operations",
       "rationale": null,
       "source_role": "venue-page",
+      "url": null,
       "locator": "missing-source-definition",
-      "retrieved_at": "2026-11-25T20:16:29.780899Z",
+      "retrieved_at": "2026-12-07T23:53:49.273834Z",
       "retrieval_status": "unavailable",
       "content_type": "unknown",
       "version_metadata": null,
@@ -127,8 +171,9 @@
       "owner": "Operations",
       "rationale": null,
       "source_role": "floor-plan-or-image",
+      "url": null,
       "locator": "missing-source-definition",
-      "retrieved_at": "2026-11-25T20:16:29.780899Z",
+      "retrieved_at": "2026-12-07T23:53:49.273838Z",
       "retrieval_status": "unavailable",
       "content_type": "unknown",
       "version_metadata": null,
@@ -143,8 +188,9 @@
       "owner": "Operations",
       "rationale": null,
       "source_role": "other",
+      "url": null,
       "locator": "missing-source-definition",
-      "retrieved_at": "2026-11-25T20:16:29.780899Z",
+      "retrieved_at": "2026-12-07T23:53:49.273843Z",
       "retrieval_status": "unavailable",
       "content_type": "unknown",
       "version_metadata": null,
