@@ -188,11 +188,11 @@ def execute(config=None,root=ROOT,planning_data=None):
  stage8=json.loads(paths[7].read_text(encoding='utf-8'))
  stage8['state']['artifact_drafts']=[{'id':p.stem,'path':str(p.relative_to(root)).replace('\\','/'),
   'sha256':'sha256:'+sha(p),'validation_status':'valid'} for p in draft_files]
- paths[7].write_text(json.dumps(stage8,indent=2)+'\\n',encoding='utf-8')
+ paths[7].write_text(json.dumps(stage8,indent=2)+'\n',encoding='utf-8')
  # Stage 09 must hash the final stage-08 snapshot, not its pre-draft predecessor.
  stage9=json.loads(paths[8].read_text(encoding='utf-8'))
  stage9['predecessor']['sha256']='sha256:'+sha(paths[7])
- paths[8].write_text(json.dumps(stage9,indent=2)+'\\n',encoding='utf-8')
+ paths[8].write_text(json.dumps(stage9,indent=2)+'\n',encoding='utf-8')
  arts=[]
  for p in [out/'vendor-comparison.csv',out/'event-plan.md',out/'event-calendar.ics',out/'draft-communications.md']: arts.append({'id':p.stem,'path':str(p.relative_to(root)).replace('\\','/'),'sha256':'sha256:'+sha(p),'validation_status':'valid'})
  d=json.loads(paths[-1].read_text()); d['state']['artifacts']=arts; d['state']['validation_checks']=[rec('final-artifacts','Four draft artifacts hashed')]; paths[-1].write_text(json.dumps(d,indent=2)+'\n',encoding='utf-8')
