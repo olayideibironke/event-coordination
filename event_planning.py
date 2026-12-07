@@ -64,7 +64,15 @@ def validate_snapshots(directory):
    assert d['predecessor']['path']==str(previous.relative_to(ROOT)).replace('\\','/'); assert d['predecessor']['sha256']=='sha256:'+sha(previous)
   previous=p
  return True
-def run_status(sources): return 'blocked' if any(x.get('retrieval_status','unavailable') in ('unavailable','invalid') for x in sources) else ('partial' if any(x.get('retrieval_status') in ('unverified','stale') for x in sources) else 'complete')
+def run_status(sources):
+ # The assignment requires a real official floor-plan/image: absence is a blocker.
+ if not sources or not any(s.get('source_role')=='floor-plan-or-image' and s.get('retrieval_status')=='retrieved' for s in sources):
+  return 'blocked'
+ if any(s.get('retrieval_status','unavailable') in ('unavailable','invalid') for s in sources):
+  return 'blocked'
+ if any(s.get('retrieval_status') in ('unverified','stale') for s in sources):
+  return 'partial'
+ return 'complete'
 def snap(run,n,prev,state,unresolved,status,root=ROOT):
  d={'schema_version':'event-coordination-stage-snapshot/2','snapshot_id':f'{run}-{n:02d}','run_id':run,'stage':STAGES[n-1],'sequence':n,'created_at':utc(),'status':status,'predecessor':None,'consumed_record_ids':[],'produced_record_ids':[f'stage-{n}-state'],'state':state,'unresolved':unresolved,'decisions':[]}
  if prev:
@@ -80,6 +88,17 @@ def execute(config=None,root=ROOT,planning_data=None):
  options=evaluate_quotes(inputs.get('quotes',[]),count['people'],as_of=inputs.get('as_of','2026-08-26'))
  changes=affected_outputs(inputs.get('changed_source_roles',[]))
  actions=review_actions(unresolved)
+ # A normalized row is not independently verified merely because it names an evidence ID.
+ # It must resolve to a successful captured source, otherwise carry the gap forward.
+ retrieved_ids={x['id'] for x in sources if x['retrieval_status']=='retrieved'}
+ referenced_ids=set(count.get('evidence_ids',[]))
+ for option in options: referenced_ids.update(option.get('evidence_ids',[]))
+ for evidence_id in sorted(referenced_ids-retrieved_ids):
+  actions.append(rec('unresolved-evidence-'+str(evidence_id),
+   'Evidence ID has no successfully retrieved source: '+str(evidence_id),
+   [str(evidence_id)],owner='Source owner'))
+ if referenced_ids-retrieved_ids:
+  status='blocked'
  approval=rec('approval-budget','Budget approval pending',owner='Category owners'); approval['status']='pending'
  states=[{'objective':'Evidence-grounded review-ready Demo Day package; exercise business clock '+BUSINESS_CLOCK,'decision_deadline':'2026-10-17T00:00:00+08:00','owners':['Operations','Programme leads','Category owners'],'approval_gates':['Category owner approval']},{'sources':sources},{'hard_constraints':[rec('hc-budget','Budget ceiling TWD 520,000',['interview-export']),rec('hc-access','Access 07:30–18:30',['interview-export']),rec('hc-programme','Programme 09:30–17:00',['interview-export']),rec('hc-demos','12 demos, 10 minutes plus 3 minute changes',['interview-export'])],'preferences':[],'assumptions':[],'unknowns':[],'conflicts':[]},{'headcount_basis':[rec('count-basis',f"Planning headcount: {count['people']}; status: {count['status']}",count['evidence_ids'])],'schedule_dependencies':[rec('schedule-demo-block','12 ten-minute demos and twelve three-minute changes require 156 minutes',['interview-export'])],'budget_baseline':[rec('budget-cap','TWD 520,000 total ceiling; allocations remain pending',['interview-export'])],'accessibility_baseline':[rec('walkthrough','Check step-free access, wheelchair seating, quiet room, AV and captions',['interview-export'])]},{'options':[rec('option-'+x['option_id'],f"Quote {','.join(x['quote_ids'])} supplied for review",x['evidence_ids']) for x in options],'rejected_early':[rec('reject-'+x['option_id'],'Failed a hard constraint',x['evidence_ids']) for x in options if x['feasibility']=='infeasible']},{'option_results':[{**rec('assessment-'+x['option_id'],'Review of quote '+','.join(x['quote_ids']),x['evidence_ids']),**x} for x in options],'unresolved_conditions':actions},{'recommendation':None,'tradeoffs':[rec('tradeoff-'+x['option_id'],'; '.join(x['tradeoffs']+x['unresolved']),x['evidence_ids']) for x in options if x['tradeoffs'] or x['unresolved']],'learner_decisions':[],'approval_requirements':[approval]},{'artifact_drafts':[],'affected_dependencies':[rec('dependent-'+str(i),name) for i,name in enumerate(changes,1)],'unresolved_items':actions},{'artifacts':[],'validation_checks':[],'publication_status':'blocked' if status=='blocked' else 'validated'}]
  paths=[]; prev=None
@@ -164,6 +183,16 @@ def execute(config=None,root=ROOT,planning_data=None):
   'No message has been transmitted. No vendor, attendee or venue has been contacted by this workflow.',
  ]
  (out/'draft-communications.md').write_text('\n'.join(comm)+'\n',encoding='utf-8')
+ # Stage 08 records draft propagation only after the actual draft files exist.
+ draft_files=[out/'vendor-comparison.csv',out/'event-plan.md',out/'event-calendar.ics',out/'draft-communications.md']
+ stage8=json.loads(paths[7].read_text(encoding='utf-8'))
+ stage8['state']['artifact_drafts']=[{'id':p.stem,'path':str(p.relative_to(root)).replace('\\','/'),
+  'sha256':'sha256:'+sha(p),'validation_status':'valid'} for p in draft_files]
+ paths[7].write_text(json.dumps(stage8,indent=2)+'\\n',encoding='utf-8')
+ # Stage 09 must hash the final stage-08 snapshot, not its pre-draft predecessor.
+ stage9=json.loads(paths[8].read_text(encoding='utf-8'))
+ stage9['predecessor']['sha256']='sha256:'+sha(paths[7])
+ paths[8].write_text(json.dumps(stage9,indent=2)+'\\n',encoding='utf-8')
  arts=[]
  for p in [out/'vendor-comparison.csv',out/'event-plan.md',out/'event-calendar.ics',out/'draft-communications.md']: arts.append({'id':p.stem,'path':str(p.relative_to(root)).replace('\\','/'),'sha256':'sha256:'+sha(p),'validation_status':'valid'})
  d=json.loads(paths[-1].read_text()); d['state']['artifacts']=arts; d['state']['validation_checks']=[rec('final-artifacts','Four draft artifacts hashed')]; paths[-1].write_text(json.dumps(d,indent=2)+'\n',encoding='utf-8')
