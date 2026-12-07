@@ -51,17 +51,58 @@ def compare_quotes(quotes,people):
 def schedule_demos(start=570): return [{'demo':i,'start_minute':start+i*13,'end_minute':start+i*13+10,'changeover_end_minute':start+i*13+13} for i in range(12)]
 def validate_schedule(e): return all(e[i]['end_minute']<=e[i+1]['start_minute'] for i in range(len(e)-1))
 def validate_snapshots(directory):
+ """Validate the published 9-stage chain and exact draft/source hashes."""
  try:
   from jsonschema import Draft202012Validator
  except ImportError as e:
-  raise RuntimeError('jsonschema is required. Install requirements.txt in the Challenge C .venv.') from e
- schema=json.loads((ROOT/'snapshot.schema.json').read_text(encoding='utf-8')); validator=Draft202012Validator(schema)
- paths=sorted(Path(directory).glob('*.json')); assert len(paths)==9; ids=set(); previous=None
+  raise RuntimeError('Install requirements.txt to validate snapshot schemas.') from e
+ directory=Path(directory).resolve()
+ project_root=directory.parent.parent
+ schema=json.loads((ROOT/'snapshot.schema.json').read_text(encoding='utf-8'))
+ validator=Draft202012Validator(schema)
+ paths=sorted(directory.glob('[0-9][0-9]-*.json'))
+ if len(paths)!=9: raise ValueError('Expected exactly nine stage snapshots')
+ ids=set(); run_id=None; previous=None; source_ids=set()
  for i,p in enumerate(paths,1):
-  d=json.loads(p.read_text()); errors=sorted(validator.iter_errors(d),key=lambda e:list(e.path)); assert not errors, '; '.join(f"{list(e.path)}: {e.message}" for e in errors); assert d['sequence']==i and d['stage']==STAGES[i-1]; assert d['snapshot_id'] not in ids; ids.add(d['snapshot_id'])
-  for k in ('schema_version','snapshot_id','run_id','stage','sequence','created_at','status','predecessor','consumed_record_ids','produced_record_ids','state','unresolved','decisions'): assert k in d
+  d=json.loads(p.read_text(encoding='utf-8'))
+  errors=sorted(validator.iter_errors(d),key=lambda error:list(map(str,error.path)))
+  if errors: raise ValueError(str(p)+': '+'; '.join(str(error.message) for error in errors))
+  if d['sequence']!=i or d['stage']!=STAGES[i-1]: raise ValueError('Stage mismatch '+str(p))
+  if d['snapshot_id'] in ids: raise ValueError('Duplicate snapshot ID')
+  ids.add(d['snapshot_id'])
+  if run_id is None: run_id=d['run_id']
+  if d['run_id']!=run_id: raise ValueError('Snapshot run_id mismatch')
   if previous:
-   assert d['predecessor']['path']==str(previous.relative_to(ROOT)).replace('\\','/'); assert d['predecessor']['sha256']=='sha256:'+sha(previous)
+   reference=d['predecessor']
+   if reference['snapshot_id']!=json.loads(previous.read_text(encoding='utf-8'))['snapshot_id']:
+    raise ValueError('Predecessor ID mismatch')
+   if reference['path']!=str(previous.relative_to(project_root)).replace('\\','/'):
+    raise ValueError('Predecessor path mismatch')
+   if reference['sha256']!='sha256:'+sha(previous):
+    raise ValueError('Predecessor hash mismatch')
+   if reference['snapshot_id'] not in d['consumed_record_ids']:
+    raise ValueError('Predecessor was not recorded as consumed')
+  if i==2:
+   for source in d['state']['sources']:
+    if source['id'] in source_ids: raise ValueError('Duplicate source evidence ID')
+    source_ids.add(source['id'])
+    if source['retrieval_status']=='retrieved':
+     if not source.get('content_hash') or not source.get('local_reference'):
+      raise ValueError('Retrieved evidence is missing a path or content hash')
+     evidence=(project_root/source['local_reference']).resolve()
+     if not evidence.is_relative_to(project_root) or not evidence.is_file():
+      raise ValueError('Missing or unsafe captured source path')
+     if source['content_hash']!='sha256:'+sha(evidence):
+      raise ValueError('Captured source hash mismatch')
+  if i in (8,9):
+   artifacts=d['state']['artifact_drafts'] if i==8 else d['state']['artifacts']
+   if len(artifacts)!=4: raise ValueError('Expected four draft artifacts')
+   for artifact in artifacts:
+    target=(project_root/artifact['path']).resolve()
+    if not target.is_relative_to(project_root) or not target.is_file():
+     raise ValueError('Missing or unsafe draft artifact path')
+    if artifact['sha256']!='sha256:'+sha(target):
+     raise ValueError('Final draft artifact hash mismatch')
   previous=p
  return True
 def run_status(sources):
