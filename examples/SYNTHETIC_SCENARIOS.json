@@ -1,0 +1,60 @@
+{
+  "_classification": "SYNTHETIC TEST FIXTURE — NOT QUILLHAVEN BUSINESS DATA OR OFFICIAL EVIDENCE",
+  "business_date": "2026-08-26",
+  "scenarios": [
+    {
+      "name": "baseline",
+      "attendees": [
+        {"group_id": "sim-registered", "status": "confirmed", "count": 65, "evidence_id": "SYNTHETIC-REG"},
+        {"group_id": "sim-pending", "status": "pending", "count": 15, "evidence_id": "SYNTHETIC-REG"}
+      ],
+      "changed_source_roles": ["attendee-signals"]
+    },
+    {
+      "name": "increased-attendance",
+      "attendees": [
+        {"group_id": "sim-registered", "status": "confirmed", "count": 105, "evidence_id": "SYNTHETIC-REG"},
+        {"group_id": "sim-pending", "status": "pending", "count": 15, "evidence_id": "SYNTHETIC-REG"}
+      ],
+      "changed_source_roles": ["attendee-signals", "vendor-record"]
+    }
+  ],
+  "quotes": [
+    {
+      "option_id": "SIM-A",
+      "quote_id": "SYNTHETIC-QUOTE-A",
+      "evidence_id": "SYNTHETIC-VENDOR-A",
+      "base_cost_twd": 250000,
+      "additional_fees_twd": 25000,
+      "capacity": 100,
+      "availability": "confirmed",
+      "accessibility_verified": true,
+      "scope_verified": true,
+      "valid_until": "2026-09-01"
+    },
+    {
+      "option_id": "SIM-B",
+      "quote_id": "SYNTHETIC-QUOTE-B",
+      "evidence_id": "SYNTHETIC-VENDOR-B",
+      "base_cost_twd": 345000,
+      "additional_fees_twd": 15000,
+      "capacity": 160,
+      "availability": "confirmed",
+      "accessibility_verified": true,
+      "scope_verified": false,
+      "valid_until": "2026-08-31"
+    },
+    {
+      "option_id": "SIM-C",
+      "quote_id": "SYNTHETIC-QUOTE-C",
+      "evidence_id": "SYNTHETIC-VENDOR-C",
+      "base_cost_twd": 510000,
+      "additional_fees_twd": 40000,
+      "capacity": 150,
+      "availability": "unverified",
+      "accessibility_verified": null,
+      "scope_verified": false,
+      "valid_until": "2026-08-25"
+    }
+  ]
+}
