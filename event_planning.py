@@ -14,9 +14,23 @@ def rec(i,s,ev=(),owner=None): return {'id':i,'summary':s,'evidence_ids':list(ev
 def registry():
  roles=[('event-brief','Event brief','Event owner'),('attendee-signals','Attendee and registration records','Programme leads'),('vendor-record','Vendor quotes','Category owners'),('budget','Budget allocations','Finance'),('calendar','Programme and calendar','Programme leads'),('venue-page','Venue coordination','Operations'),('floor-plan-or-image','Official venue floor plan or image','Operations'),('other','Accessibility and AV evidence','Operations')]
  return [{**rec('src-'+a,b+' source definition is missing',owner=c),'source_role':a,'locator':'missing-source-definition','retrieved_at':utc(),'retrieval_status':'unavailable','content_type':'unknown','version_metadata':None,'content_hash':None,'local_reference':None,'observations':[]} for a,b,c in roles]
+def normalize_source(item):
+ if not isinstance(item,dict): raise ValueError('Each source manifest entry must be an object')
+ source_id=item.get('id'); role=item.get('source_role')
+ allowed={'event-brief','attendee-signals','budget','vendor-record','venue-page','floor-plan-or-image','calendar','video','other'}
+ if not isinstance(source_id,str) or not source_id or not all(ch.isalnum() or ch in '-_' for ch in source_id): raise ValueError('Source ID must use letters, digits, hyphens or underscores')
+ if role not in allowed: raise ValueError('Unsupported source role: '+str(role))
+ url=item.get('url')
+ if url is not None and (not isinstance(url,str) or not url.startswith('https://')): raise ValueError('Authorized source URLs must use HTTPS')
+ base=rec(source_id,item.get('summary') or 'Source '+role,owner=item.get('owner'))
+ return {**base, 'source_role':role, 'url':url, 'locator':url or 'missing-source-definition',
+  'retrieved_at':utc(),'retrieval_status':'unavailable','content_type':'unknown',
+  'version_metadata':None,'content_hash':None,'local_reference':None,'observations':[]}
+
 def retrieve(items,evidence,root=ROOT):
  evidence.mkdir(parents=True,exist_ok=True); out=[]
- for s in items:
+ for raw in items:
+  s=normalize_source(raw)
   url=s.get('url')
   if not url: out.append({**s,'retrieval_status':'unavailable','retrieved_at':utc(),'content_type':'unknown','content_hash':None,'local_reference':None,'observations':[]}); continue
   try:
