@@ -4,6 +4,8 @@ This module consumes normalized observations from authoritative sources. It neve
 creates supplier quotes, approvals, venue facts, or attendee counts on its own.
 """
 from datetime import date
+
+BUSINESS_DATE = date(2026, 8, 26)
 from decimal import Decimal, InvalidOperation
 
 DEPENDENCIES = {
@@ -15,6 +17,7 @@ DEPENDENCIES = {
     "calendar": ["event-calendar.ics", "event-plan.md", "draft-communications.md"],
     "event-brief": ["event-plan.md", "event-calendar.ics", "draft-communications.md"],
     "other": ["event-plan.md", "draft-communications.md"],
+    "video": ["event-plan.md", "draft-communications.md"],
 }
 ALLOWED_STATES = {"confirmed", "pending", "cancelled", "declined"}
 
@@ -58,7 +61,7 @@ def evaluate_quotes(quotes, people, budget_twd=520000, as_of=None):
     Each quote needs a source evidence ID. Missing cost, headcount, scope,
     accessibility, or availability results in conditional/unverified, never feasible.
     """
-    as_of = date.fromisoformat(as_of) if as_of else date.today()
+    as_of = date.fromisoformat(as_of) if as_of else BUSINESS_DATE
     ceiling = _money(budget_twd)
     results = []
     for q in quotes:
@@ -71,6 +74,8 @@ def evaluate_quotes(quotes, people, budget_twd=520000, as_of=None):
         price = _money(q.get("base_cost_twd"))
         extra = _money(q.get("additional_fees_twd"))
         total = price + extra if price is not None and extra is not None else None
+        if total is not None and total != total.to_integral_value():
+            reasons.append("TWD quote total must be an integer amount")
         if total is None:
             reasons.append("Full cost, including additional fees, is unverified")
         if ceiling is None:
@@ -108,7 +113,7 @@ def evaluate_quotes(quotes, people, budget_twd=520000, as_of=None):
         verdict = "infeasible" if hard else "conditional" if reasons else "feasible"
         results.append({
             "option_id": option_id, "quote_ids": [quote_id],
-            "planning_people": people, "cost_twd": str(total) if total is not None else None,
+            "planning_people": people, "cost_twd": int(total) if total is not None and total == total.to_integral_value() else None,
             "currency": "TWD", "feasibility": verdict,
             "availability_status": availability, "evidence_ids": [evidence_id],
             "tradeoffs": hard, "unresolved": reasons, "approval_status": "pending"
