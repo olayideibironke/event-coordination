@@ -121,15 +121,15 @@ def execute(config=None,root=ROOT,planning_data=None):
   '## Draft-only guardrail',
   'No venue, vendor or supplier was booked, no money spent, no invitation sent, and no production calendar changed.',
  ]
- (out/'event-plan.md').write_text('\\n'.join(plan)+'\\n',encoding='utf-8')
+ (out/'event-plan.md').write_text('\n'.join(plan)+'\n',encoding='utf-8')
  # Interview provides a tentative programme window; do not issue invitations.
  stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
- calendar=('BEGIN:VCALENDAR\\r\\nVERSION:2.0\\r\\nPRODID:-//Quillhaven Academy//Event Coordination//EN\\r\\nMETHOD:PUBLISH\\r\\n'
-  'BEGIN:VEVENT\\r\\nUID:quillhaven-demo-day-programme-20261017@quillhaven.example\\r\\nDTSTAMP:'+stamp+'\\r\\n'
-  'DTSTART:20261017T013000Z\\r\\nDTEND:20261017T090000Z\\r\\nSTATUS:TENTATIVE\\r\\n'
-  'SUMMARY:Fellowship Demo Day programme - draft\\r\\n'
-  'DESCRIPTION:Interview-supported tentative programme timing only; no venue booking, attendee invitation or human approval.\\r\\n'
-  'END:VEVENT\\r\\nEND:VCALENDAR\\r\\n')
+ calendar=('BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Quillhaven Academy//Event Coordination//EN\r\nMETHOD:PUBLISH\r\n'
+  'BEGIN:VEVENT\r\nUID:quillhaven-demo-day-programme-20261017@quillhaven.example\r\nDTSTAMP:'+stamp+'\r\n'
+  'DTSTART:20261017T013000Z\r\nDTEND:20261017T090000Z\r\nSTATUS:TENTATIVE\r\n'
+  'SUMMARY:Fellowship Demo Day programme - draft\r\n'
+  'DESCRIPTION:Interview-supported tentative programme timing only; no venue booking, attendee invitation or human approval.\r\n'
+  'END:VEVENT\r\nEND:VCALENDAR\r\n')
  (out/'event-calendar.ics').write_bytes(calendar.encode('utf-8'))
  comm=[
   '# Review communications (ALL UNSENT DRAFTS)', '',
@@ -149,7 +149,7 @@ def execute(config=None,root=ROOT,planning_data=None):
   '',
   'No message has been transmitted. No vendor, attendee or venue has been contacted by this workflow.',
  ]
- (out/'draft-communications.md').write_text('\\n'.join(comm)+'\\n',encoding='utf-8')
+ (out/'draft-communications.md').write_text('\n'.join(comm)+'\n',encoding='utf-8')
  arts=[]
  for p in [out/'vendor-comparison.csv',out/'event-plan.md',out/'event-calendar.ics',out/'draft-communications.md']: arts.append({'id':p.stem,'path':str(p.relative_to(root)).replace('\\','/'),'sha256':'sha256:'+sha(p),'validation_status':'valid'})
  d=json.loads(paths[-1].read_text()); d['state']['artifacts']=arts; d['state']['validation_checks']=[rec('final-artifacts','Four draft artifacts hashed')]; paths[-1].write_text(json.dumps(d,indent=2)+'\n',encoding='utf-8')
