@@ -70,7 +70,7 @@ being substituted. The optional planning data JSON accepts:
 
 ```json
 {
-  "as_of": "2026-12-07",
+  "as_of": "2026-08-26",
   "attendees": [],
   "quotes": [],
   "changed_source_roles": []
@@ -93,3 +93,39 @@ Then, following the course staff's instructions, unsubmit and resubmit the same
 repository URL through Google Classroom. A higher Tacitt score is not guaranteed
 by repository changes or local tests alone. Session-recording evidence may be
 assessed separately.
+
+## Transparent demonstration (synthetic test data, NOT assignment evidence)
+
+To demonstrate the automation without inventing official Quillhaven sources, use:
+
+```powershell
+& .\.venv\Scripts\python.exe demo_scenarios.py
+```
+
+This reads `examples/SYNTHETIC_SCENARIOS.json` and creates only:
+
+- `examples/output/SIMULATION_ONLY_comparisons.csv`
+- `examples/output/SIMULATION_ONLY_report.md`
+
+These files are clearly labeled fictional test cases. They are **not** actual
+vendor quotes, attendee records, approvals, event-source evidence, or an
+official floor plan. Do **not** put them in `deliverables/snapshots/evidence/`
+or submit them as real business records. They are optional proof of the skill's
+behaviour in controlled what-if tests, not a substitute for the task's
+mandatory remote-source retrieval.
+
+The demo intentionally includes a baseline headcount of 80 people, a changed
+headcount of 120, and three fictional quotes. It demonstrates how increasing
+attendance affects capacity feasibility, why an incomplete supplier package
+remains conditional, why an expired/over-budget quote is rejected, and which
+drafts must be updated. Every simulated approval remains pending.
+
+The normal nine-stage command is still `python event_planning.py`. Its
+source status remains **blocked** unless actual permitted external sources,
+including an official venue image/floor plan, have been retrieved.
+The exercise decision clock is **2026-08-26 12:00 Asia/Taipei**, whereas the
+recorded retrieval timestamps must reflect actual retrieval time.
+
+The official interview export remains unchanged. All demonstration data live
+in `examples/`, separate from `deliverables/`. Passing CI alone cannot
+establish that the assignment's source-evidence requirement has been met.
