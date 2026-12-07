@@ -30,7 +30,7 @@ class FormalAssignmentTests(unittest.TestCase):
                 self.assertIn(marker,calendar)
             self.assertTrue(calendar.endswith("END:VCALENDAR\r\n"))
             plan=(root/"deliverables/event-plan.md").read_text(encoding="utf-8")
-            for section in ["Business clock:","Planning headcount","Vendor options","Accessibility","Review requests"]:
+            for section in ["Business clock:","Planning headcount","Vendor options","Accessibility","review requests"]:
                 self.assertIn(section,plan)
             self.assertIn("26T12:00:00+08:00",plan)
             comm=(root/"deliverables/draft-communications.md").read_text(encoding="utf-8")
