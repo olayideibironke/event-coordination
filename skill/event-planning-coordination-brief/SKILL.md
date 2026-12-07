@@ -11,7 +11,7 @@ Use this Skill when a human needs a review-ready event planning package from cha
 
 Read the learner's original Work Sim interview and the authoritative event brief, attendee register, budget, supplier quote IDs, calendar, venue coordination page, **official venue floor plan or image**, accessibility and AV records through their permitted access routes. Write their authoritative URL, source role and version into a source manifest. If access is denied or data are missing, mark the source **unavailable** with an owner and human action; do not substitute fabricated records or infer venue layout from memory.
 
-Record fixed constraints from the interview separately from source-dependent facts. The interview mentions October 17, a TWD 520,000 ceiling, venue access 07:30–18:30, programme 09:30–17:00, twelve ten-minute demos, and three-minute changes; do not treat those as verified vendor or venue facts. A venue booking, deposit, invitation, calendar write or supplier commitment requires a person's approval.
+Record fixed constraints from the interview separately from source-dependent facts. **Exercise decisions must use 2026-08-26 at 12:00 Asia/Taipei**, while every source retrieval timestamp must reflect its actual retrieval time. The interview mentions October 17, a TWD 520,000 ceiling, venue access 07:30–18:30, programme 09:30–17:00, twelve ten-minute demos, and three-minute changes; do not treat those as verified vendor or venue facts. A venue booking, deposit, invitation, calendar write or supplier commitment requires a person's approval.
 
 ## 2. Normalize and reconcile
 
@@ -19,7 +19,7 @@ Run `python event_planning.py --sources sources.json` once authoritative source 
 
 When input documents have been independently read and normalized, produce a `planning-data.json` with these fields:
 
-- `as_of`: ISO date of the evaluation;
+- `as_of`: optional ISO date for explicit scenario testing; the grading business-clock default is **2026-08-26**, not the computer's current date;
 - `attendees`: distinct `attendee_id` or `group_id`, `status` (confirmed/pending/cancelled/declined), nonnegative integer `count` and `evidence_id` for each authoritative record;
 - `quotes`: `option_id`, `quote_id`, `evidence_id`, `base_cost_twd`, `additional_fees_twd`, `capacity`, `availability` (confirmed/unavailable/unverified), `accessibility_verified`, `scope_verified`, and `valid_until`;
 - `changed_source_roles`: names of changed authoritative source roles to invalidate dependent drafts.
