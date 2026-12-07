@@ -4,6 +4,7 @@ from pathlib import Path
 from urllib.request import Request,urlopen
 import argparse,csv,hashlib,json,shutil
 from planning_analysis import planning_headcount, evaluate_quotes, affected_outputs, review_actions
+BUSINESS_CLOCK = '2026-08-26T12:00:00+08:00'  # exercise decision clock; retrieved_at uses actual UTC
 ROOT=Path(__file__).resolve().parent
 STAGES=['scope-and-approval-gates','source-capture','constraint-model','planning-baseline','option-generation','feasibility-testing','decision-and-approval','draft-propagation','publication-validation']
 HEADERS=['option_id','quote_ids','planning_people','cost_twd','currency','feasibility','availability_status','evidence_ids','tradeoffs','unresolved','approval_status']
@@ -19,10 +20,10 @@ def retrieve(items,evidence,root=ROOT):
   url=s.get('url')
   if not url: out.append({**s,'retrieval_status':'unavailable','retrieved_at':utc(),'content_type':'unknown','content_hash':None,'local_reference':None,'observations':[]}); continue
   try:
-   with urlopen(Request(url,headers={'User-Agent':'event-planning-coordination-brief/1.0'}),timeout=20) as r: data=r.read(); ct=r.headers.get_content_type()
+   with urlopen(Request(url,headers={'User-Agent':'event-planning-coordination-brief/1.0'}),timeout=20) as r: data=r.read(); ct=r.headers.get_content_type(); version={'etag':r.headers.get('ETag'),'last_modified':r.headers.get('Last-Modified'),'final_url':r.geturl()}
    p=evidence/(s['id']+'-'+hashlib.sha256(data).hexdigest()[:12]); p.write_bytes(data)
-   out.append({**s,'retrieval_status':'retrieved','retrieved_at':utc(),'content_type':ct,'content_hash':'sha256:'+sha(p),'local_reference':str(p.relative_to(root)).replace('\\','/'),'observations':[]})
-  except Exception as e: out.append({**s,'retrieval_status':'unavailable','retrieved_at':utc(),'content_type':'unknown','content_hash':None,'local_reference':None,'observations':[{'id':s['id']+'-error','summary':str(e),'locator':{'kind':'other','value':'retrieval'}}]})
+   out.append({**s,'locator':url,'url':url,'retrieval_status':'retrieved','retrieved_at':utc(),'content_type':ct,'version_metadata':version,'content_hash':'sha256:'+sha(p),'local_reference':str(p.relative_to(root)).replace('\\','/'),'observations':[]})
+  except Exception as e: out.append({**s,'locator':url,'url':url,'retrieval_status':'unavailable','retrieved_at':utc(),'content_type':'unknown','version_metadata':None,'content_hash':None,'local_reference':None,'observations':[{'id':s['id']+'-error','summary':str(e),'locator':{'kind':'other','value':'retrieval'}}]})
  return out
 def headcount(records,rule='confirmed+pending'):
  if not records:return {'people':None,'rule':rule,'evidence_ids':[],'status':'unverified'}
@@ -62,21 +63,93 @@ def execute(config=None,root=ROOT,planning_data=None):
  # Structured planning records must be traceable to separately acquired source evidence.
  inputs=json.loads(Path(planning_data).read_text(encoding='utf-8')) if planning_data else {}
  count=planning_headcount(inputs.get('attendees',[]))
- options=evaluate_quotes(inputs.get('quotes',[]),count['people'],as_of=inputs.get('as_of'))
+ options=evaluate_quotes(inputs.get('quotes',[]),count['people'],as_of=inputs.get('as_of','2026-08-26'))
  changes=affected_outputs(inputs.get('changed_source_roles',[]))
  actions=review_actions(unresolved)
  approval=rec('approval-budget','Budget approval pending',owner='Category owners'); approval['status']='pending'
- states=[{'objective':'Evidence-grounded review-ready Demo Day package','decision_deadline':'2026-10-17T00:00:00Z','owners':['Operations','Programme leads','Category owners'],'approval_gates':['Category owner approval']},{'sources':sources},{'hard_constraints':[rec('hc-budget','Budget ceiling TWD 520,000',['interview-export']),rec('hc-access','Access 07:30–18:30',['interview-export']),rec('hc-programme','Programme 09:30–17:00',['interview-export']),rec('hc-demos','12 demos, 10 minutes plus 3 minute changes',['interview-export'])],'preferences':[],'assumptions':[],'unknowns':[],'conflicts':[]},{'headcount_basis':[rec('count-basis',f"Planning headcount: {count['people']}; status: {count['status']}",count['evidence_ids'])],'schedule_dependencies':[rec('schedule-demo-block','12 ten-minute demos and twelve three-minute changes require 156 minutes',['interview-export'])],'budget_baseline':[rec('budget-cap','TWD 520,000 total ceiling; allocations remain pending',['interview-export'])],'accessibility_baseline':[rec('walkthrough','Check step-free access, wheelchair seating, quiet room, AV and captions',['interview-export'])]},{'options':[rec('option-'+x['option_id'],f"Quote {','.join(x['quote_ids'])} supplied for review",x['evidence_ids']) for x in options],'rejected_early':[rec('reject-'+x['option_id'],'Failed a hard constraint',x['evidence_ids']) for x in options if x['feasibility']=='infeasible']},{'option_results':options,'unresolved_conditions':actions},{'recommendation':None,'tradeoffs':[rec('tradeoff-'+x['option_id'],'; '.join(x['tradeoffs']+x['unresolved']),x['evidence_ids']) for x in options if x['tradeoffs'] or x['unresolved']],'learner_decisions':[],'approval_requirements':[approval]},{'artifact_drafts':[],'affected_dependencies':[rec('dependent-'+str(i),name) for i,name in enumerate(changes,1)],'unresolved_items':actions},{'artifacts':[],'validation_checks':[],'publication_status':'blocked'}]
+ states=[{'objective':'Evidence-grounded review-ready Demo Day package; exercise business clock '+BUSINESS_CLOCK,'decision_deadline':'2026-10-17T00:00:00+08:00','owners':['Operations','Programme leads','Category owners'],'approval_gates':['Category owner approval']},{'sources':sources},{'hard_constraints':[rec('hc-budget','Budget ceiling TWD 520,000',['interview-export']),rec('hc-access','Access 07:30–18:30',['interview-export']),rec('hc-programme','Programme 09:30–17:00',['interview-export']),rec('hc-demos','12 demos, 10 minutes plus 3 minute changes',['interview-export'])],'preferences':[],'assumptions':[],'unknowns':[],'conflicts':[]},{'headcount_basis':[rec('count-basis',f"Planning headcount: {count['people']}; status: {count['status']}",count['evidence_ids'])],'schedule_dependencies':[rec('schedule-demo-block','12 ten-minute demos and twelve three-minute changes require 156 minutes',['interview-export'])],'budget_baseline':[rec('budget-cap','TWD 520,000 total ceiling; allocations remain pending',['interview-export'])],'accessibility_baseline':[rec('walkthrough','Check step-free access, wheelchair seating, quiet room, AV and captions',['interview-export'])]},{'options':[rec('option-'+x['option_id'],f"Quote {','.join(x['quote_ids'])} supplied for review",x['evidence_ids']) for x in options],'rejected_early':[rec('reject-'+x['option_id'],'Failed a hard constraint',x['evidence_ids']) for x in options if x['feasibility']=='infeasible']},{'option_results':[{**rec('assessment-'+x['option_id'],'Review of quote '+','.join(x['quote_ids']),x['evidence_ids']),**x} for x in options],'unresolved_conditions':actions},{'recommendation':None,'tradeoffs':[rec('tradeoff-'+x['option_id'],'; '.join(x['tradeoffs']+x['unresolved']),x['evidence_ids']) for x in options if x['tradeoffs'] or x['unresolved']],'learner_decisions':[],'approval_requirements':[approval]},{'artifact_drafts':[],'affected_dependencies':[rec('dependent-'+str(i),name) for i,name in enumerate(changes,1)],'unresolved_items':actions},{'artifacts':[],'validation_checks':[],'publication_status':'blocked' if status=='blocked' else 'validated'}]
  paths=[]; prev=None
  for i,state in enumerate(states,1):
   p=out/'snapshots'/f'{i:02d}-{STAGES[i-1]}.json'; d=snap(run,i,prev,state,unresolved,status,root); p.write_text(json.dumps(d,indent=2)+'\n',encoding='utf-8'); paths.append(p); prev=p
  with (out/'vendor-comparison.csv').open('w',newline='',encoding='utf-8') as f:
   writer=csv.DictWriter(f,fieldnames=HEADERS);writer.writeheader()
   for option in options:
-   writer.writerow({key:json.dumps(value) if isinstance(value,list) else value for key,value in option.items() if key in HEADERS})
- (out/'event-plan.md').write_text(f'# Fellowship Demo Day event plan\n\nRun ID: `{run}`\n\nStatus: **{status.upper()}**\n\nNo official venue floor plan or image source was disclosed. The interview supports 2026-10-17, TWD 520,000, access 07:30–18:30, programme 09:30–17:00, and twelve 10-minute demos with three-minute changeovers. Source-dependent planning remains unresolved.\n\nThis is a draft. No booking, payment, invitation, calendar write, vendor commitment, or approval occurred.\n',encoding='utf-8')
- (out/'event-calendar.ics').write_text('BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Quillhaven Academy//Event Coordination//EN\r\nMETHOD:PUBLISH\r\nEND:VCALENDAR\r\n',encoding='utf-8')
- (out/'draft-communications.md').write_text('# Draft communications\n\n## UNSENT DRAFT\n\n**Audience:** Event owner, Operations, Programme leads, category owners\n\n**Purpose:** Request authoritative source definitions and evidence.\n\n**Conditions:** Missing event brief, attendee records, quotes, budget, calendar, venue, official floor plan/image, accessibility and AV evidence.\n\n**Approval owner:** Event owner and relevant category owner.\n\nNo message was sent.\n',encoding='utf-8')
+   writer.writerow({key:json.dumps(value) if isinstance(value,list) else ('' if value is None else value) for key,value in option.items() if key in HEADERS})
+ # Assemble draft planning outputs only from interview-supported facts and source-backed options.
+ plan=[
+  '# Fellowship Demo Day — REVIEW DRAFT',
+  '',
+  'Run ID: `'+run+'`',
+  '',
+  'Business clock: **'+BUSINESS_CLOCK+' (Asia/Taipei)**; source retrieval timestamps above are actual UTC.',
+  '',
+  'Workflow status: **'+status.upper()+'**. This is not a booking or approval.',
+  '',
+  '## Objective and source basis',
+  'Coordinate a review-ready event plan while keeping changing attendance, quotes, venue, and programme details traceable.',
+  'Original interview: interviews/project-c-event-coordination-20261125-1704.md.',
+  'Retrieved source IDs: '+(', '.join(x['id'] for x in sources if x['retrieval_status']=='retrieved') or 'none'),
+  '',
+  '## Planning headcount and uncertainty',
+  'Headcount: '+(str(count['people']) if count['people'] is not None else 'UNKNOWN')+'. Rule: confirmed plus pending attendee records; record status: '+count['status']+'.',
+  'Do not treat missing or ambiguous registration, financial, venue or accessibility evidence as verified.',
+  '',
+  '## Interview-supported constraints and schedule',
+  '- Event date discussed: 2026-10-17 (Asia/Taipei; subject to authoritative event brief).',
+  '- TWD 520,000 aggregate budget ceiling; allocations, reserves and actual supplier costs are unverified.',
+  '- Venue access: 07:30–18:30. Setup and checks before 09:30; programme 09:30–17:00; teardown by 18:30.',
+  '- Twelve demonstrations of 10 minutes and 3-minute changeovers total 156 minutes if all twelve changeovers are counted; actual roster, start time and keynote slot must be approved.',
+  '',
+  '## Vendor options and comparative feasibility',
+ ]
+ if not options: plan.append('No authentic vendor quote rows have been supplied. **Recommendation deferred**; no side-by-side winner or cost total can be justified.')
+ for x in options:
+  plan.append('- '+x['option_id']+': quotes '+', '.join(x['quote_ids'])+'; cost TWD '+(str(x['cost_twd']) if x['cost_twd'] is not None else 'UNKNOWN')+'; feasibility **'+x['feasibility']+'**; approval '+x['approval_status']+'; evidence '+', '.join(x['evidence_ids'])+'.')
+  if x['tradeoffs']: plan.append('  Rejected/constraint failures: '+'; '.join(x['tradeoffs']))
+  if x['unresolved']: plan.append('  Unresolved conditions: '+'; '.join(x['unresolved']))
+ plan += [
+  '',
+  '## Accessibility and safety review',
+  'Confirm official venue floor plan/image and actual seating capacity. Walk through step-free access, wheelchair seating, a staffed quiet room, AV/captioning and emergency/venue restrictions. None of these are approved solely from the interview.',
+  '',
+  '## Decision, change impact and review requests',
+  'Recommendation: DEFER until source evidence and category-owner/Operations approval are available.',
+  'Changed sources: '+(', '.join(inputs.get('changed_source_roles',[])) or 'none identified')+'.',
+  'Dependent outputs requiring review: '+(', '.join(changes) or 'none newly flagged')+'.',
+  'Outstanding owner requests: '+('; '.join(a['summary']+' ('+str(a['owner'])+')' for a in actions) or 'none recorded')+'.',
+  '',
+  '## Draft-only guardrail',
+  'No venue, vendor or supplier was booked, no money spent, no invitation sent, and no production calendar changed.',
+ ]
+ (out/'event-plan.md').write_text('\\n'.join(plan)+'\\n',encoding='utf-8')
+ # Interview provides a tentative programme window; do not issue invitations.
+ stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
+ calendar=('BEGIN:VCALENDAR\\r\\nVERSION:2.0\\r\\nPRODID:-//Quillhaven Academy//Event Coordination//EN\\r\\nMETHOD:PUBLISH\\r\\n'
+  'BEGIN:VEVENT\\r\\nUID:quillhaven-demo-day-programme-20261017@quillhaven.example\\r\\nDTSTAMP:'+stamp+'\\r\\n'
+  'DTSTART:20261017T013000Z\\r\\nDTEND:20261017T090000Z\\r\\nSTATUS:TENTATIVE\\r\\n'
+  'SUMMARY:Fellowship Demo Day programme - draft\\r\\n'
+  'DESCRIPTION:Interview-supported tentative programme timing only; no venue booking, attendee invitation or human approval.\\r\\n'
+  'END:VEVENT\\r\\nEND:VCALENDAR\\r\\n')
+ (out/'event-calendar.ics').write_bytes(calendar.encode('utf-8'))
+ comm=[
+  '# Review communications (ALL UNSENT DRAFTS)', '',
+  '## UNSENT DRAFT — request authoritative event materials',
+  '**Audience:** Event owner, Operations, programme leads, Finance and category owners',
+  '**Purpose:** Obtain the current event brief, attendee counts, supplier quote IDs, budget allocations, programme and official venue page/floor-plan/image.',
+  '**Conditions:** Evidence is missing or unverified; retain all restrictions, quote expiries, AV/captioning and accessibility dependencies.',
+  '**Approval owner:** Event owner and relevant category owner before any external action.',
+  '**Message:** Please provide the authoritative source links, owners and latest versions for the planning inputs. We cannot finalize a recommendation or confirm a vendor until this information is reviewed.',
+  '',
+  '## UNSENT DRAFT — conditional change review',
+  '**Audience:** Operations, programme leads and category owners',
+  '**Purpose:** Request re-review of the dependent drafts after material source changes.',
+  '**Conditions:** Changed sources: '+(', '.join(inputs.get('changed_source_roles',[])) or 'none identified')+'. Dependent outputs: '+(', '.join(changes) or 'none newly flagged')+'.',
+  '**Approval owner:** Event owner and affected category owner.',
+  '**Message:** Please review the affected schedule, comparisons and accessibility dependencies before approving any revised plan.',
+  '',
+  'No message has been transmitted. No vendor, attendee or venue has been contacted by this workflow.',
+ ]
+ (out/'draft-communications.md').write_text('\\n'.join(comm)+'\\n',encoding='utf-8')
  arts=[]
  for p in [out/'vendor-comparison.csv',out/'event-plan.md',out/'event-calendar.ics',out/'draft-communications.md']: arts.append({'id':p.stem,'path':str(p.relative_to(root)).replace('\\','/'),'sha256':'sha256:'+sha(p),'validation_status':'valid'})
  d=json.loads(paths[-1].read_text()); d['state']['artifacts']=arts; d['state']['validation_checks']=[rec('final-artifacts','Four draft artifacts hashed')]; paths[-1].write_text(json.dumps(d,indent=2)+'\n',encoding='utf-8')
