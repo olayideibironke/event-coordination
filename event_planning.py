@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request,urlopen
 import argparse,csv,hashlib,json,shutil
+from planning_analysis import planning_headcount, evaluate_quotes, affected_outputs, review_actions
 ROOT=Path(__file__).resolve().parent
 STAGES=['scope-and-approval-gates','source-capture','constraint-model','planning-baseline','option-generation','feasibility-testing','decision-and-approval','draft-propagation','publication-validation']
 HEADERS=['option_id','quote_ids','planning_people','cost_twd','currency','feasibility','availability_status','evidence_ids','tradeoffs','unresolved','approval_status']
@@ -54,16 +55,25 @@ def snap(run,n,prev,state,unresolved,status,root=ROOT):
  if prev:
   d['predecessor']={'snapshot_id':json.loads(prev.read_text())['snapshot_id'],'path':str(prev.relative_to(root)).replace('\\','/'),'sha256':'sha256:'+sha(prev)}; d['consumed_record_ids']=[d['predecessor']['snapshot_id']]
  return d
-def execute(config=None,root=ROOT):
+def execute(config=None,root=ROOT,planning_data=None):
  out=root/'deliverables'; run='run-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
  if out.exists(): shutil.copytree(out,out.parent/'history'/run,dirs_exist_ok=True)
  sources=retrieve(json.loads(Path(config).read_text()) if config else registry(),out/'snapshots/evidence',root); unresolved=[x for x in sources if x['retrieval_status']!='retrieved']; status=run_status(sources); out.mkdir(exist_ok=True); (out/'snapshots').mkdir(exist_ok=True)
+ # Structured planning records must be traceable to separately acquired source evidence.
+ inputs=json.loads(Path(planning_data).read_text(encoding='utf-8')) if planning_data else {}
+ count=planning_headcount(inputs.get('attendees',[]))
+ options=evaluate_quotes(inputs.get('quotes',[]),count['people'],as_of=inputs.get('as_of'))
+ changes=affected_outputs(inputs.get('changed_source_roles',[]))
+ actions=review_actions(unresolved)
  approval=rec('approval-budget','Budget approval pending',owner='Category owners'); approval['status']='pending'
- states=[{'objective':'Evidence-grounded review-ready Demo Day package','decision_deadline':'2026-10-17T00:00:00Z','owners':['Operations','Programme leads','Category owners'],'approval_gates':['Category owner approval']},{'sources':sources},{'hard_constraints':[rec('hc-budget','Budget ceiling TWD 520,000',['interview-export']),rec('hc-access','Access 07:30–18:30',['interview-export']),rec('hc-programme','Programme 09:30–17:00',['interview-export']),rec('hc-demos','12 demos, 10 minutes plus 3 minute changes',['interview-export'])],'preferences':[],'assumptions':[],'unknowns':[],'conflicts':[]},{'headcount_basis':[],'schedule_dependencies':[],'budget_baseline':[],'accessibility_baseline':[]},{'options':[],'rejected_early':[]},{'option_results':[],'unresolved_conditions':unresolved},{'recommendation':None,'tradeoffs':[],'learner_decisions':[],'approval_requirements':[approval]},{'artifact_drafts':[],'affected_dependencies':[],'unresolved_items':unresolved},{'artifacts':[],'validation_checks':[],'publication_status':'blocked'}]
+ states=[{'objective':'Evidence-grounded review-ready Demo Day package','decision_deadline':'2026-10-17T00:00:00Z','owners':['Operations','Programme leads','Category owners'],'approval_gates':['Category owner approval']},{'sources':sources},{'hard_constraints':[rec('hc-budget','Budget ceiling TWD 520,000',['interview-export']),rec('hc-access','Access 07:30–18:30',['interview-export']),rec('hc-programme','Programme 09:30–17:00',['interview-export']),rec('hc-demos','12 demos, 10 minutes plus 3 minute changes',['interview-export'])],'preferences':[],'assumptions':[],'unknowns':[],'conflicts':[]},{'headcount_basis':[rec('count-basis',f"Planning headcount: {count['people']}; status: {count['status']}",count['evidence_ids'])],'schedule_dependencies':[rec('schedule-demo-block','12 ten-minute demos and twelve three-minute changes require 156 minutes',['interview-export'])],'budget_baseline':[rec('budget-cap','TWD 520,000 total ceiling; allocations remain pending',['interview-export'])],'accessibility_baseline':[rec('walkthrough','Check step-free access, wheelchair seating, quiet room, AV and captions',['interview-export'])]},{'options':[rec('option-'+x['option_id'],f"Quote {','.join(x['quote_ids'])} supplied for review",x['evidence_ids']) for x in options],'rejected_early':[rec('reject-'+x['option_id'],'Failed a hard constraint',x['evidence_ids']) for x in options if x['feasibility']=='infeasible']},{'option_results':options,'unresolved_conditions':actions},{'recommendation':None,'tradeoffs':[rec('tradeoff-'+x['option_id'],'; '.join(x['tradeoffs']+x['unresolved']),x['evidence_ids']) for x in options if x['tradeoffs'] or x['unresolved']],'learner_decisions':[],'approval_requirements':[approval]},{'artifact_drafts':[],'affected_dependencies':[rec('dependent-'+str(i),name) for i,name in enumerate(changes,1)],'unresolved_items':actions},{'artifacts':[],'validation_checks':[],'publication_status':'blocked'}]
  paths=[]; prev=None
  for i,state in enumerate(states,1):
   p=out/'snapshots'/f'{i:02d}-{STAGES[i-1]}.json'; d=snap(run,i,prev,state,unresolved,status,root); p.write_text(json.dumps(d,indent=2)+'\n',encoding='utf-8'); paths.append(p); prev=p
- with (out/'vendor-comparison.csv').open('w',newline='',encoding='utf-8') as f: csv.writer(f).writerow(HEADERS)
+ with (out/'vendor-comparison.csv').open('w',newline='',encoding='utf-8') as f:
+  writer=csv.DictWriter(f,fieldnames=HEADERS);writer.writeheader()
+  for option in options:
+   writer.writerow({key:json.dumps(value) if isinstance(value,list) else value for key,value in option.items() if key in HEADERS})
  (out/'event-plan.md').write_text(f'# Fellowship Demo Day event plan\n\nRun ID: `{run}`\n\nStatus: **{status.upper()}**\n\nNo official venue floor plan or image source was disclosed. The interview supports 2026-10-17, TWD 520,000, access 07:30–18:30, programme 09:30–17:00, and twelve 10-minute demos with three-minute changeovers. Source-dependent planning remains unresolved.\n\nThis is a draft. No booking, payment, invitation, calendar write, vendor commitment, or approval occurred.\n',encoding='utf-8')
  (out/'event-calendar.ics').write_text('BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Quillhaven Academy//Event Coordination//EN\r\nMETHOD:PUBLISH\r\nEND:VCALENDAR\r\n',encoding='utf-8')
  (out/'draft-communications.md').write_text('# Draft communications\n\n## UNSENT DRAFT\n\n**Audience:** Event owner, Operations, Programme leads, category owners\n\n**Purpose:** Request authoritative source definitions and evidence.\n\n**Conditions:** Missing event brief, attendee records, quotes, budget, calendar, venue, official floor plan/image, accessibility and AV evidence.\n\n**Approval owner:** Event owner and relevant category owner.\n\nNo message was sent.\n',encoding='utf-8')
@@ -72,4 +82,4 @@ def execute(config=None,root=ROOT):
  d=json.loads(paths[-1].read_text()); d['state']['artifacts']=arts; d['state']['validation_checks']=[rec('final-artifacts','Four draft artifacts hashed')]; paths[-1].write_text(json.dumps(d,indent=2)+'\n',encoding='utf-8')
  return {'run_id':run,'status':status,'snapshots':[str(p.relative_to(root)) for p in paths],'sources':sources}
 if __name__=='__main__':
- ap=argparse.ArgumentParser(); ap.add_argument('--sources'); ap.add_argument('--validate',action='store_true'); a=ap.parse_args(); print(json.dumps({'valid':validate_snapshots(ROOT/'deliverables/snapshots')} if a.validate else execute(a.sources),indent=2))
+ ap=argparse.ArgumentParser(); ap.add_argument('--sources'); ap.add_argument('--planning-data'); ap.add_argument('--validate',action='store_true'); a=ap.parse_args(); print(json.dumps({'valid':validate_snapshots(ROOT/'deliverables/snapshots')} if a.validate else execute(a.sources,planning_data=a.planning_data),indent=2))
